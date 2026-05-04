@@ -1,0 +1,29 @@
+name: executable-certification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile Python files
+        run: |
+          python -m py_compile \
+            checkers/R/r_certificate_checker.py \
+            checkers/C03/c03_certificate_checker.py \
+            checkers/local_bricks/local_bricks_checker.py \
+            checkers/computational/small_prime_graham_checker.py
+
+      - name: Run default executable checks
+        run: bash scripts/run_all.sh

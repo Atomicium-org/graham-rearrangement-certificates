@@ -1,0 +1,6 @@
+Remaining local bricks finite checker
+======================================
+Unit tests: PASS
+Random certificates: 4000/4000 accepted across four bricks
+C0.2 exhaustive: same-sign=15012, opposite=502, failures=0
+Overall: PASS

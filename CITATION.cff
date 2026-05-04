@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as a research draft / proof-candidate repository."
+title: "Graham rearrangement certificates"
+type: software
+authors:
+  - name: "Atomicium"
+    email: "contact@atomicium.org"
+abstract: "A certificate-based proof candidate and executable local-checking framework for Graham's rearrangement conjecture / Erdős #475."
+keywords:
+  - additive combinatorics
+  - Graham conjecture
+  - Erdos problems
+  - finite certificates
+  - proof checking
+license: MIT
+repository-code: "https://github.com/Atomicium-org/graham-rearrangement-certificates"
+version: "0.1.0"
+date-released: "2026-05-04"

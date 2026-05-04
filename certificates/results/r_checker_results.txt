@@ -1,0 +1,8 @@
+R-certificate finite checker
+============================
+Unit tests: PASS (4 groups)
+Random trials: 200/200 passed
+Exhaustive disjoint triples: 36 checked, 0 failed
+Overall: PASS
+
+Scope: This checks the finite-certificate R-block on concrete synthetic instances; it is not a full formal proof of Erdos #475.

@@ -1,0 +1,3822 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,longtable}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Théorème}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fps}{\mathbb F_p^\ast}
+\newcommand{\sig}{\sigma}
+
+\title{Une stratégie de contre-exemple minimal pour la conjecture de Graham sur \(\mathbb F_p^\ast\)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nous présentons une stratégie conditionnelle de contre-exemple minimal pour la conjecture de Graham sur \(\mathbb F_p^\ast\). Le problème est d'abord réduit au cas des ensembles de somme nulle, puis un contre-exemple minimal est analysé à partir d'un bloc somme nulle maximalement équilibré. Les échecs de double-coupure sont classés en trois types : central, horizontal et déficitaire. Les cas centraux sont exclus par maximalité ; les cas horizontaux et déficitaires sont traités par un graphe fini d'états cycliques et par quatre briques locales : \(R\), \(H0\text{-B}^{+}\), \(U0_{\rm simple}\) et \(C0\). Le théorème principal obtenu ici est conditionnel : il suit dès que ces quatre briques locales sont certifiées avec les descentes de potentiel indiquées. Le manuscrit formalise aussi l'espace des configurations, les neutralités visibles, les certificats finis de transition et le support porteur \(\operatorname{Car}(\mathfrak T)\), afin que les appels locaux puissent être vérifiés de manière explicite.
+\end{abstract}
+
+\section{Introduction et statut conditionnel}
+
+Ce manuscrit organise une preuve conditionnelle de la conjecture de Graham sur \(\mathbb F_p^\ast\). Le résultat final dépend de quatre briques locales, énoncées et structurées dans les sections suivantes :
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0.
+\]
+Le statut du texte est le suivant : si ces quatre briques sont démontrées formellement avec les descentes de potentiel indiquées, alors le théorème principal suit. Les sections locales donnent une forme manuscrite de ces briques ; la certification complète exige une vérification ligne par ligne des appels récursifs, des sorties classées et des descentes de potentiel.
+
+La contribution principale de ce texte est double. D'abord, il donne une architecture de contre-exemple minimal : réduction au cas somme nulle, choix d'un bloc maximal, double-coupure, classification des premiers retours et graphe fini d'états. Ensuite, il fixe un langage de certification locale : configurations visibles, neutralités contractibles, transitions certifiées, supports porteurs calculables et tables de renvoi. Ce langage est destiné à empêcher les renvois circulaires et à rendre chaque obstruction locale auditable.
+
+Le manuscrit doit donc être lu comme un programme de preuve conditionnel et structuré. Les arguments globaux sont assemblés à partir des briques locales ; les points qui restent à certifier sont explicitement rassemblés dans l'appendice de vérification.
+
+\section{Notations locales communes}
+\label{sec:notations-locales}
+
+Cette section fixe les notations utilisées dans les quatre briques locales :
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0.
+\]
+L’objectif est que les lemmes locaux parlent tous le même langage : cycles orientés, chirurgies, supports affectés, enveloppes, supports actifs et potentiels de descente.
+
+\subsection{Cycles orientés et cycles simples}
+
+Soit \(S\subseteq Z\) un ensemble fini.
+
+Un \emph{cycle orienté} sur \(S\) est une liste cyclique
+\[
+\Gamma=(s_0,s_1,\dots,s_{|S|-1})
+\]
+contenant chaque élément de \(S\) exactement une fois.
+
+Pour \(s_i\in S\), on note
+\[
+\operatorname{succ}_{\Gamma}(s_i)=s_{i+1},
+\qquad
+\operatorname{pred}_{\Gamma}(s_i)=s_{i-1},
+\]
+les indices étant pris modulo \(|S|\).
+
+On identifie \(\Gamma\) à son ensemble d’arêtes orientées :
+\[
+E(\Gamma)
+=
+\{(x,\operatorname{succ}_{\Gamma}(x)):x\in S\}.
+\]
+
+Si \(\sigma(S)=0\), un cycle orienté
+\[
+\Gamma=(s_0,\dots,s_{|S|-1})
+\]
+est dit \emph{simple} si ses sommets de sommes partielles cycliques
+\[
+0,\quad
+s_0,\quad
+s_0+s_1,\quad
+\dots,\quad
+s_0+\cdots+s_{|S|-2}
+\]
+sont deux à deux distincts.
+
+\subsection{Couples de cycles}
+
+Soit
+\[
+Z=Y\sqcup \overline Y
+\]
+une partition de \(Z\).
+
+Un couple de cycles sur cette partition est noté
+\[
+\mathbf\Gamma=(\Gamma_Y,\Gamma_{\overline Y}),
+\]
+où \(\Gamma_Y\) est un cycle orienté sur \(Y\), et \(\Gamma_{\overline Y}\) un cycle orienté sur \(\overline Y\).
+
+On pose
+\[
+E(\mathbf\Gamma)
+=
+E(\Gamma_Y)\sqcup E(\Gamma_{\overline Y}).
+\]
+
+Pour \(z\in Z\), on définit
+\[
+\operatorname{succ}_{\mathbf\Gamma}(z)
+=
+\begin{cases}
+\operatorname{succ}_{\Gamma_Y}(z),& z\in Y,\\
+\operatorname{succ}_{\Gamma_{\overline Y}}(z),& z\in \overline Y,
+\end{cases}
+\]
+et
+\[
+\operatorname{pred}_{\mathbf\Gamma}(z)
+=
+\begin{cases}
+\operatorname{pred}_{\Gamma_Y}(z),& z\in Y,\\
+\operatorname{pred}_{\Gamma_{\overline Y}}(z),& z\in \overline Y.
+\end{cases}
+\]
+
+Un couple de cycles est dit \emph{simple} si chacun des deux cycles qui le composent est simple au sens précédent.
+
+\subsection{Intervalles orientés et chaînes intervallaires}
+
+Soit \(\Gamma\) un cycle orienté.
+
+Pour deux frontières \(x,y\) de \(\Gamma\), on note
+\[
+[x,y)
+\]
+l’intervalle orienté allant de \(x\) jusqu’à \(y\), en incluant \(x\) et en excluant \(y\).
+
+Cette convention semi-ouverte évite les ambiguïtés lorsque deux intervalles partagent une frontière.
+
+Une \emph{chaîne intervallaire} est une union finie de composantes intervallaires orientées. Si
+\[
+U=I_1\sqcup\cdots\sqcup I_r,
+\]
+on pose
+\[
+\sigma(U)=\sum_{z\in U}z,
+\qquad
+|U|=\#U.
+\]
+
+Dans les lemmes locaux, les chaînes intervallaires peuvent être marquées par un signe \(+\) ou \(-\), selon le côté de la relation signée auquel elles appartiennent.
+
+\subsection{Chirurgies de cycles}
+
+Soient \(\mathbf\Gamma\) et \(\mathbf\Gamma'\) deux couples de cycles sur la même partition
+\[
+Z=Y\sqcup\overline Y.
+\]
+
+Une \emph{chirurgie}
+\[
+\mathbf\Gamma\longrightarrow \mathbf\Gamma'
+\]
+est une transformation des arêtes cycliques qui conserve le même support de labels.
+
+On définit
+\[
+E^-
+=
+E(\mathbf\Gamma)\setminus E(\mathbf\Gamma'),
+\]
+\[
+E^+
+=
+E(\mathbf\Gamma')\setminus E(\mathbf\Gamma).
+\]
+
+Les arêtes de \(E^-\) sont les arêtes supprimées, et les arêtes de \(E^+\) sont les arêtes ajoutées.
+
+\subsection{Support affecté et germes}
+
+Le \emph{support affecté} d’une chirurgie
+\[
+\mathbf\Gamma\longrightarrow \mathbf\Gamma'
+\]
+est
+\[
+\operatorname{supp}_{\rm aff}(\mathbf\Gamma,\mathbf\Gamma')
+=
+\{z\in Z:\ z\text{ est incident à une arête de }E^-\cup E^+\}.
+\]
+
+Équivalemment,
+\[
+z\in\operatorname{supp}_{\rm aff}(\mathbf\Gamma,\mathbf\Gamma')
+\]
+si et seulement si
+\[
+\operatorname{pred}_{\mathbf\Gamma}(z)
+\neq
+\operatorname{pred}_{\mathbf\Gamma'}(z)
+\]
+ou
+\[
+\operatorname{succ}_{\mathbf\Gamma}(z)
+\neq
+\operatorname{succ}_{\mathbf\Gamma'}(z).
+\]
+
+Le \emph{germe orienté} de \(z\) dans \(\mathbf\Gamma\) est
+\[
+g_{\mathbf\Gamma}(z)
+=
+\bigl(
+\operatorname{pred}_{\mathbf\Gamma}(z),
+z,
+\operatorname{succ}_{\mathbf\Gamma}(z)
+\bigr).
+\]
+
+On a donc l’implication immédiate
+\[
+g_{\mathbf\Gamma}(z)\neq g_{\mathbf\Gamma'}(z)
+\quad\Longrightarrow\quad
+z\in\operatorname{supp}_{\rm aff}(\mathbf\Gamma,\mathbf\Gamma').
+\]
+
+\subsection{Enveloppe d’une chirurgie}
+
+Soit
+\[
+\mathbf\Gamma\longrightarrow\mathbf\Gamma'
+\]
+une chirurgie.
+
+En retirant les arêtes de \(E^-\) dans \(\mathbf\Gamma\), on obtient une famille finie de chemins orientés :
+\[
+P^-_1,\dots,P^-_r.
+\]
+
+En retirant les arêtes de \(E^+\) dans \(\mathbf\Gamma'\), on obtient une famille finie de chemins orientés :
+\[
+P^+_1,\dots,P^+_r.
+\]
+
+Une \emph{enveloppe de chirurgie} est la donnée
+\[
+\mathcal E(\mathbf\Gamma,\mathbf\Gamma')
+=
+\left(
+E^-,
+E^+,
+\{P^-_\alpha\}_{\alpha},
+\{P^+_\alpha\}_{\alpha},
+\pi
+\right),
+\]
+où \(\pi\) encode l’appariement des frontières des anciens chemins avec celles des nouveaux chemins.
+
+Chaque paire
+\[
+(P^-_\alpha,P^+_{\pi(\alpha)})
+\]
+est appelée une \emph{cellule} de l’enveloppe.
+
+\subsection{Cellules atomiques}
+
+Une cellule
+\[
+\mathcal C=(P^-,P^+)
+\]
+est dite \emph{équilibrée} si
+\[
+\sigma(P^-)=\sigma(P^+).
+\]
+
+Une chirurgie est dite \emph{atomique} si son enveloppe comporte une unique cellule équilibrée et si le remplacement
+\[
+P^-\rightsquigarrow P^+
+\]
+produit encore un couple de cycles simples.
+
+Les chirurgies atomiques sont les seules chirurgies utilisées comme arêtes élémentaires dans le graphe certifié des cycles.
+
+Les enveloppes non atomiques ou multicellulaires sont traitées par le lemme \(C0\).
+
+\subsection{Enveloppe globale admissible}
+
+Une enveloppe multicellulaire
+\[
+\mathcal E
+=
+\{(P^-_\alpha,P^+_{\pi(\alpha)})\}_{\alpha\in A}
+\]
+est dite \emph{globalement admissible} si les conditions suivantes sont satisfaites :
+
+\begin{enumerate}
+    \item les frontières sont compatibles globalement ;
+    \item chaque label reste utilisé une seule fois ;
+    \item chaque sommet possède un unique prédécesseur et un unique successeur ;
+    \item le remplacement simultané des \(P^-_\alpha\) par les \(P^+_{\pi(\alpha)}\) produit un couple de cycles simples ;
+    \item l’équilibre additif global est conservé :
+    \[
+    \sum_{\alpha\in A}\sigma(P^-_\alpha)
+    =
+    \sum_{\alpha\in A}\sigma(P^+_{\pi(\alpha)}).
+    \]
+\end{enumerate}
+
+Pour chaque cellule, on définit son écart :
+\[
+\eta_\alpha
+=
+\sigma(P^-_\alpha)-\sigma(P^+_{\pi(\alpha)}).
+\]
+
+L’équilibre global de l’enveloppe s’écrit donc
+\[
+\sum_{\alpha\in A}\eta_\alpha=0.
+\]
+
+Une enveloppe globale admissible n’est pas nécessairement atomique.
+
+\subsection{Support actif}
+
+Dans un certificat composite courant \(\mathcal C\), on distingue le support total de \(Z\) du support encore actif dans l’obstruction.
+
+On définit
+\[
+\operatorname{supp}_{\rm act}(\mathcal C)
+=
+\{z\in Z:\ z\text{ appartient à une cellule active de }\mathcal C\}.
+\]
+
+En général,
+\[
+\operatorname{supp}_{\rm act}(\mathcal C)
+\neq
+\operatorname{supp}(Z).
+\]
+
+Les labels restent toujours dans \(Z\). Ce qui peut diminuer est seulement l’ensemble des labels encore impliqués dans l’obstruction active.
+
+\subsection{Certificats composites cellulaires}
+
+Un \emph{certificat composite cellulaire} est une famille finie de cellules
+\[
+\mathcal C
+=
+\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A}
+\]
+munies de leurs écarts
+\[
+\eta_\alpha
+=
+\sigma(P^-_\alpha)-\sigma(P^+_\alpha).
+\]
+
+Le certificat composite est dit équilibré si
+\[
+\sum_{\alpha\in A}\eta_\alpha=0.
+\]
+
+\subsection{Croisement de composantes}
+
+Deux composantes intervallaires
+\[
+I=[a,b),
+\qquad
+J=[c,d)
+\]
+d’un même cycle orienté sont dites \emph{croisées} si, après coupure temporaire du cycle hors des quatre frontières, celles-ci apparaissent dans l’ordre
+\[
+a<c<b<d.
+\]
+
+On définit
+\[
+\kappa_{\rm cr}(\mathcal C)
+=
+\#\bigl\{
+\{I,J\}: I,J\text{ sont deux composantes distinctes de }\mathcal C
+\text{ qui se croisent}
+\bigr\}.
+\]
+
+Les paires sont non ordonnées et comptées une seule fois.
+
+\subsection{Potentiel composite}
+
+Pour un certificat composite cellulaire
+\[
+\mathcal C=
+\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A},
+\]
+on définit le potentiel
+\[
+\Xi(\mathcal C)
+=
+\left(
+|A|,
+|\operatorname{supp}_{\rm act}(\mathcal C)|,
+c(\mathcal C),
+\kappa_{\rm cr}(\mathcal C),
+h(\mathcal C),
+\kappa_{\rm rest}(\mathcal C)
+\right),
+\]
+ordonné lexicographiquement.
+
+Ici :
+
+\begin{itemize}
+    \item \(|A|\) est le nombre de cellules ;
+    \item \(|\operatorname{supp}_{\rm act}(\mathcal C)|\) est la taille du support actif ;
+    \item \(c(\mathcal C)\) est le nombre total de composantes intervallaires ;
+    \item \(\kappa_{\rm cr}(\mathcal C)\) est le nombre de paires de composantes croisées ;
+    \item \(h(\mathcal C)\) est la profondeur laminaire ;
+    \item \(\kappa_{\rm rest}(\mathcal C)\) regroupe les complexités secondaires.
+\end{itemize}
+
+La position de \(\kappa_{\rm cr}\) avant \(h\) est essentielle. Dans l’uncrossing de deux composantes de même signe, la profondeur laminaire peut changer, mais le nombre de croisements diminue strictement.
+
+
+\subsection{Potentiel raffiné de normalisation}
+
+Pour les arguments impliquant une normalisation relative, on utilise le potentiel raffiné
+\[
+\Xi^+(\mathcal K)
+=
+\left(
+\Xi(\mathcal K),
+\mathcal S(\mathcal K),
+g(\mathcal K),
+d_{\rm cert}(\mathcal K),
+\iota(\mathcal K)
+\right).
+\]
+
+Ici :
+
+\begin{itemize}
+    \item \(\mathcal S(\mathcal K)\) est le spectre accessible ;
+    \item \(g(\mathcal K)\) compte les germes actifs détruits ;
+    \item \(d_{\rm cert}(\mathcal K)\) est la distance certifiée à la configuration naturelle ;
+    \item \(\iota(\mathcal K)\) est le rang canonique du représentant normalisé.
+\end{itemize}
+
+Les termes « description visible », « équivalence canonique », « normalisation accessible » et « neutralité détectable » sont formalisés dans la section~\ref{sec:configurations-normalisation}. Le rôle de \(\iota\) n'est pas d'ajouter une nouvelle donnée mathématique, mais de choisir un représentant unique dans une classe visible complète, après quotient des seuls choix rédactionnels.
+
+\subsection{Sorties classées}
+
+Dans les briques locales, une sortie est dite \emph{classée} si elle est de l’un des types suivants.
+
+\paragraph{Switch horizontal.}
+Un bloc obtenu après équilibrage vérifie
+\[
+|Y_0|=q,
+\]
+où \(q=|Y|\) est le niveau local.
+
+\paragraph{Promotion relative.}
+Un bloc obtenu après équilibrage vérifie
+\[
+q<|Y_0|\le |Z|/2.
+\]
+
+\paragraph{Capuchon déficitaire.}
+Un bloc obtenu après équilibrage vérifie
+\[
+|Y_0|<q.
+\]
+
+\paragraph{Relation plus simple.}
+Une relation est plus simple si elle diminue strictement l’une des coordonnées du potentiel local concerné.
+
+\subsection{Règle de descente}
+
+Dans tout le package local, un renvoi vers une autre brique est autorisé uniquement s’il produit l’une des deux issues suivantes :
+\[
+\boxed{
+\text{sortie classée}
+}
+\]
+ou
+\[
+\boxed{
+\text{descente stricte du potentiel approprié}.
+}
+\]
+
+En particulier, tout appel récursif à \(C0\) doit vérifier
+\[
+\Xi'<\Xi.
+\]
+
+
+\section{Espace des configurations et normalisation certifiée}
+\label{sec:configurations-normalisation}
+
+Cette section remplace les conventions informelles de normalisation par des objets finis. Elle ne démontre pas les quatre briques locales ; elle fixe l'espace dans lequel leurs renvois doivent être audités. Le principe est le suivant : aucune neutralité ne doit survivre comme donnée invisible. Si une transition ne diminue pas un potentiel, alors elle est soit purement rédactionnelle, soit détectable par l'un des registres qui déclenchent déjà \(R\), \(H0\text{-B}^{+}\) ou \(C0\).
+
+\subsection{Configurations cycliques annotées}
+
+\begin{definition}[configuration cyclique annotée]
+\label{def:configuration-annotee}
+Une configuration cyclique annotée sur un support fini \(Z\) est un tuple fini
+\[
+\mathcal K=
+\left(
+Y,\overline Y,
+\mathbf\Gamma,
+\widetilde{\mathbf\Gamma},
+\mathcal C,
+\mathcal F,
+\mathcal B,
+\mathcal P
+\right)
+\]
+avec les données suivantes.
+\begin{enumerate}[label=(\roman*)]
+    \item \(Z=Y\sqcup\overline Y\) est une partition courante. Dans le régime somme nulle, les blocs admissibles vérifient \(\sigma(Y)=\sigma(\overline Y)=0\).
+    \item \(\mathbf\Gamma=(\Gamma_Y,\Gamma_{\overline Y})\) est le couple de cycles simples courant.
+    \item \(\widetilde{\mathbf\Gamma}\) est soit vide, soit un couple de cycles de comparaison utilisé par une chirurgie en cours.
+    \item \(\mathcal C\) est une famille finie de cellules actives. Une cellule active contient : ses chemins \(P^-_\alpha,P^+_\alpha\), leurs signes, leurs frontières externes, leur écart \(\eta_\alpha\), leur support actif, et le tag de provenance de la brique qui l'a produite.
+    \item \(\mathcal F\) est le registre fini des frontières marquées : pour chaque frontière, on enregistre le label, le cycle porteur, le côté entrant ou sortant, et les arêtes incidentes avant/après chirurgie lorsque celles-ci sont définies.
+    \item \(\mathcal B\) est le registre des blocs candidats déjà produits par un premier retour : pour chaque bloc, on garde le support, sa somme, sa taille, son complément équilibré, et son niveau local.
+    \item \(\mathcal P\) est le registre de provenance. Il mémorise les appels en cours vers \(R\), \(H0\text{-B}^{+}\), \(U0_{\rm simple}\) et \(C0\), ainsi que les marques anti-retour imposées par la section~\ref{subsec:retours-certifies-u0}.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+Les labels eux-mêmes ne sont jamais quotientés. Une équivalence pourra renommer des indices de cellules ou réordonner des listes commutatives, mais elle ne pourra pas identifier deux labels distincts de \(Z\), ni modifier une arête, une frontière, un germe, un support actif ou un bloc candidat.
+\end{remark}
+
+\subsection{Description visible complète}
+
+\begin{definition}[description visible complète]
+\label{def:description-visible-complete}
+La description visible complète d'une configuration \(\mathcal K\), notée
+\[
+\operatorname{Vis}(\mathcal K),
+\]
+est l'encodage fini des données suivantes :
+\begin{enumerate}[label=(\roman*)]
+    \item la partition \(Y\sqcup\overline Y\) ;
+    \item les deux applications \(\operatorname{succ}_{\mathbf\Gamma}\) et \(\operatorname{pred}_{\mathbf\Gamma}\) ;
+    \item les germes \(g_{\mathbf\Gamma}(z)\) pour tout label actif ou frontalier \(z\) ;
+    \item les arêtes supprimées et ajoutées de chaque chirurgie visible ;
+    \item les cellules actives, avec leurs chemins semi-ouverts, signes, frontières, écarts et supports ;
+    \item les composantes intervallaires, leurs inclusions laminaires, leurs croisements et leurs multiplicités ;
+    \item les blocs candidats de \(\mathcal B\), avec l'alternative équilibrée \(B\) ou \(Z\setminus B\) ;
+    \item les valeurs des potentiels \(\Theta_R\), \(\Theta_{\rm cor}\), \(\Xi\) et \(\Xi^+\) lorsqu'ils sont définis ;
+    \item les marques de provenance et les interdictions de retour attachées aux appels locaux.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[prédicat visible]
+Un prédicat local \(P\) est dit visible si sa valeur sur \(\mathcal K\) est une fonction de \(\operatorname{Vis}(\mathcal K)\). Dans ce manuscrit, les prédicats suivants sont déclarés visibles : simplicité des cycles, admissibilité d'une enveloppe, atomicité, compatibilité des frontières, destruction d'un germe, existence d'un premier retour, caractère horizontal d'un switch, croisement de composantes, relation laminaire, support actif, et appartenance d'une sortie aux classes switch horizontal, promotion relative, capuchon déficitaire ou relation plus simple.
+\end{definition}
+
+\begin{lemma}[complétude visible]
+\label{lem:completude-visible}
+Si deux configurations \(\mathcal K\) et \(\mathcal L\) ont la même description visible complète, alors tous les prédicats locaux utilisés par les briques \(R\), \(H0\text{-B}^{+}\), \(U0_{\rm simple}\) et \(C0\) ont la même valeur sur \(\mathcal K\) et sur \(\mathcal L\). En particulier, aucune obstruction locale utilisée dans le package ne peut apparaître dans \(\mathcal L\) sans apparaître dans \(\mathcal K\).
+\end{lemma}
+
+\begin{proof}
+Chaque prédicat énuméré ci-dessus dépend uniquement des données enregistrées dans \(\operatorname{Vis}\). Par exemple, la simplicité dépend des cycles et des sommes partielles associées ; la destruction d'un germe dépend des prédécesseurs et successeurs visibles ; l'atomicité dépend de l'enveloppe, des frontières et du nombre de cellules ; l'uncrossing dépend des composantes semi-ouvertes et de leurs positions cycliques. L'égalité des descriptions visibles force donc l'égalité de toutes ces données, d'où l'égalité des valeurs des prédicats.
+
+\end{proof}
+
+\subsection{Inventaire effectif des prédicats visibles}
+\label{subsec:inventaire-predicats-visibles}
+
+La définition~\ref{def:description-visible-complete} serait insuffisante si elle se contentait d'être riche. Il faut vérifier que toutes les questions locales posées par les quatre briques se décident à partir de cette description, sans recours à une donnée extérieure ou à une représentation non enregistrée.
+
+\begin{definition}[famille des prédicats locaux audités]
+\label{def:predicats-locaux-audites}
+On note \(\mathfrak P_{\rm loc}\) la famille des prédicats, fonctions et tests de sortie utilisés dans le package local. Elle est subdivisée comme suit.
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Prédicats cycliques.} Appartenance à un bloc, prédécesseur, successeur, arête visible, germe, simplicité d'un cycle, retour prématuré, égalité de sommes partielles.
+    \item \textbf{Prédicats de chirurgie.} Arêtes supprimées et ajoutées, support affecté, cellule active, frontière entrante ou sortante, atomicité, enveloppe globale admissible, compatibilité des recollements.
+    \item \textbf{Prédicats intervallaires.} Appartenance à une chaîne semi-ouverte, composante vide, croisement, inclusion laminaire, feuille, compensation par une composante entière ou par morceaux.
+    \item \textbf{Prédicats arithmétiques.} Somme d'un bloc, somme d'une cellule, écart \(\eta_\alpha\), horizontalité, déficit, taille du bloc équilibré, classification en switch horizontal, promotion relative ou capuchon déficitaire.
+    \item \textbf{Predicats de trace.} Existence d'une arete supprimee puis restauree, minimalite temporelle d'une trace, conditions \(S1^{\flat}\)--\(S4\), support porteur calculé, certificat élémentaire fini, dependance d'une cellule spectatrice.
+    \item \textbf{Prédicats de normalisation.} Valeurs de \(\Theta_R\), \(\Theta_{\rm cor}\), \(\Xi\), \(\Xi^+\), changement d'arêtes, changement de germes, changement multicellulaire, changement de frontières, marque de provenance \(\rho\).
+\end{enumerate}
+\end{definition}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{p{0.27\linewidth}|p{0.34\linewidth}|p{0.29\linewidth}}
+\textbf{Test local} & \textbf{Données visibles utilisées} & \textbf{Conséquence} \\
+\hline
+Simplicité d'un cycle & ordre cyclique, labels, sommes partielles & premier retour détectable \\
+Germe détruit & prédécesseur et successeur avant/après & renvoi vers \(H0\text{-B}^{+}\) \\
+Trace d'arête & registres \(E^-\), \(E^+\), temps locaux & renvoi vers \(R\) \\
+Separabilite \(S1^{\flat}\)--\(S4\) & ombre de trace, supports porteurs, cellules extremes, simplicite, dependances & shortcut valide ou echec classe \\
+Atomicité & nombre de cellules, frontières, équilibre de cellule & brique atomique ou \(C0\) \\
+Admissibilité globale & recollements, unicité prédécesseur/successeur, simplicité, équilibre global & macro-chirurgie tentable \\
+Croisement / laminarité & frontières semi-ouvertes et ordre cyclique & uncrossing ou feuille laminaire \\
+Sortie classée & taille et somme du bloc équilibré, niveau local & switch, promotion ou capuchon \\
+Retour \(U0\to C0\to U0\) & marque \(\rho\), support, composantes, frontières & descente, neutralité détectable ou contraction
+\end{tabular}
+\end{center}
+
+\begin{lemma}[lecture effective des prédicats locaux]
+\label{lem:lecture-effective-predicats}
+Pour tout \(P\in\mathfrak P_{\rm loc}\), il existe une application finie
+\[
+\Phi_P
+\]
+définie sur les descriptions visibles complètes telle que
+\[
+P(\mathcal K)=\Phi_P(\operatorname{Vis}(\mathcal K))
+\]
+pour toute configuration \(\mathcal K\) où \(P\) est défini.
+\end{lemma}
+
+\begin{proof}
+On vérifie les six familles de la définition~\ref{def:predicats-locaux-audites}.
+
+Les prédicats cycliques sont lus dans la partition et dans les applications \(\operatorname{succ}_{\mathbf\Gamma}\), \(\operatorname{pred}_{\mathbf\Gamma}\). Ces applications déterminent les arêtes, les germes, l'ordre cyclique et donc les sommes partielles associées à chaque cycle. La simplicité et les premiers retours sont donc des tests finis sur ces données.
+
+Les prédicats de chirurgie sont lus dans les registres \(E^-\), \(E^+\), dans les cellules actives et dans les frontières marquées. L'unicité du prédécesseur et du successeur après recollement, l'atomicité, le caractère multicellulaire et l'admissibilité globale ne demandent aucune donnée supplémentaire.
+
+Les prédicats intervallaires sont déterminés par les frontières semi-ouvertes et leur ordre cyclique. Une inclusion, un croisement ou une feuille laminaire est donc un test combinatoire fini sur ces frontières. Les conventions sur les intervalles vides sont elles aussi enregistrées dans la description visible.
+
+Les prédicats arithmétiques sont déterminés par les supports de labels. Les labels ne sont jamais quotientés ; les sommes \(\sigma(\cdot)\), tailles, écarts \(\eta_\alpha\), déficits et niveaux locaux sont donc des fonctions finies de \(\operatorname{Vis}\).
+
+Les predicats de trace sont determines par les evenements d'aretes et de cellules. La condition \(S1^{\flat}\) lit l'ombre de trace et les supports porteurs intermediaires ; \(S2\) lit les degres entrants/sortants apres suppression simultanee ; \(S3\) lit la simplicite des cycles modifies ; \(S4\) lit les dependances de cellules. Chacun de ces objets figure dans \(\operatorname{Vis}\).
+
+Enfin, les prédicats de normalisation sont soit des valeurs de potentiels explicitement enregistrées, soit des changements dans l'un des registres visibles : arêtes, germes, cellules, frontières, blocs ou marques de provenance. Ils sont donc également décidables depuis \(\operatorname{Vis}\).
+\end{proof}
+
+\begin{proposition}[complétude visible renforcée]
+\label{prop:completude-visible-renforcee}
+Si
+\[
+[\mathcal K]_{\rm vis}=[\mathcal L]_{\rm vis},
+\]
+alors tous les prédicats de \(\mathfrak P_{\rm loc}\) ont même valeur sur \(\mathcal K\) et \(\mathcal L\). En particulier, toute sortie classée, tout échec d'admissibilité, toute trace non séparable, toute monodromie de germe et toute enveloppe composite détectée dans l'une des deux configurations est détectée dans l'autre.
+\end{proposition}
+
+\begin{proof}
+L'égalité des classes visibles signifie que les descriptions diffèrent seulement par une équivalence rédactionnelle de la définition~\ref{def:equivalence-redactionnelle}. Ces opérations peuvent permuter des indices muets ou trier des listes, mais elles ne changent ni labels, ni arêtes, ni germes, ni frontières, ni supports, ni écarts, ni marques de provenance. Par le lemme~\ref{lem:lecture-effective-predicats}, chaque prédicat de \(\mathfrak P_{\rm loc}\) est une fonction de ces données visibles. Sa valeur est donc invariante sous le quotient rédactionnel.
+\end{proof}
+
+\begin{corollary}[stabilité des sorties sous quotient visible]
+\label{cor:stabilite-sorties-visibles}
+Une sortie classée n'est jamais créée ni détruite par le passage à un représentant canonique de la classe visible. Si une configuration normalisée représente un switch horizontal, une promotion relative, un capuchon déficitaire ou une relation plus simple, tout représentant de la même classe visible représente la même sortie.
+\end{corollary}
+
+\begin{proof}
+Ces quatre sorties sont définies par la somme, la taille et le niveau local du bloc équilibré, ou par une diminution d'un potentiel local. Toutes ces données appartiennent à \(\mathfrak P_{\rm loc}\), donc sont invariantes par la proposition~\ref{prop:completude-visible-renforcee}.
+\end{proof}
+
+\subsection{Équivalence canonique et rang \texorpdfstring{\(\iota\)}{iota}}
+
+\begin{definition}[équivalence rédactionnelle]
+\label{def:equivalence-redactionnelle}
+Deux descriptions visibles sont rédactionnellement équivalentes si elles se déduisent l'une de l'autre par une suite finie des opérations suivantes :
+\begin{enumerate}[label=(\roman*)]
+    \item permutation des indices d'une famille de cellules ;
+    \item permutation des composantes d'une union disjointe lorsque cette permutation ne change ni support, ni signe, ni frontière ;
+    \item changement du nom d'un paramètre muet dans une cellule ou une preuve locale ;
+    \item suppression d'une composante vide déjà enregistrée comme inactive ;
+    \item remplacement d'une liste par la liste triée selon l'ordre canonique fixé sur \(Z\).
+\end{enumerate}
+Aucune de ces opérations ne peut changer un label, une arête, un germe, une frontière, un support actif, un écart \(\eta_\alpha\), une relation de somme, ou un bloc candidat.
+\end{definition}
+
+On note
+\[
+[\mathcal K]_{\rm vis}
+:=
+[\operatorname{Vis}(\mathcal K)]
+\]
+la classe de \(\operatorname{Vis}(\mathcal K)\) modulo cette équivalence rédactionnelle.
+
+\begin{lemma}[finitude des classes visibles accessibles]
+\label{lem:finitude-classes-visibles}
+Pour un support fini fixé \(Z\), l'ensemble des classes visibles accessibles depuis une configuration initiale par les opérations du package local est fini.
+\end{lemma}
+
+\begin{proof}
+Le support \(Z\) est fini. Il existe donc un nombre fini de partitions \(Y\sqcup\overline Y\), un nombre fini de couples de cycles sur ces partitions, un nombre fini d'arêtes orientées, un nombre fini de germes, et un nombre fini d'intervalles semi-ouverts déterminés par des frontières de cycles. Les cellules actives sont des familles finies de tels intervalles, avec signes, écarts et tags pris dans un alphabet fini fixé par les quatre briques locales. Les registres \(\mathcal F\), \(\mathcal B\) et \(\mathcal P\) ne contiennent que des données extraites de ces ensembles finis. Après quotient par les permutations rédactionnelles, il ne reste donc qu'un ensemble fini de classes visibles.
+\end{proof}
+
+\begin{definition}[ordre canonique et rang]
+\label{def:iota-canonique}
+On fixe une fois pour toutes un encodage injectif des classes visibles accessibles en mots sur un alphabet fini totalement ordonné. L'ordre lexicographique induit est noté \(\preceq_{\rm can}\). Pour une configuration normalisée \(\mathcal K\), on définit
+\[
+\iota(\mathcal K)
+=
+\operatorname{rang}_{\preceq_{\rm can}}([\mathcal K]_{\rm vis}).
+\]
+Ainsi, à invariants \(\Xi,\mathcal S,g,d_{\rm cert}\) fixés, l'égalité de \(\iota\) équivaut à l'égalité de la classe visible canonique.
+\end{definition}
+
+\subsection{Normalisation accessible}
+
+\begin{definition}[pas de normalisation certifié]
+\label{def:pas-normalisation-certifie}
+Un pas de normalisation
+\[
+\mathcal K\leadsto\mathcal L
+\]
+est certifié s'il appartient à l'une des trois catégories suivantes.
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Pas rédactionnel.} On a \([\mathcal K]_{\rm vis}=[\mathcal L]_{\rm vis}\).
+    \item \textbf{Pas descendant.} L'un des potentiels applicables diminue strictement : \(\Theta_R\), \(\Theta_{\rm cor}\), \(\Xi\), ou \(\Xi^+\), selon le contexte.
+    \item \textbf{Pas révélateur.} La normalisation expose l'un des déclencheurs visibles suivants : une arête supprimée puis restaurée, un germe actif détruit, une enveloppe non atomique propre, un premier retour non simple, ou une relation de frontière.
+\end{enumerate}
+Une normalisation accessible est une suite finie de pas certifiés.
+\end{definition}
+
+\begin{lemma}[trichotomie de normalisation]
+\label{lem:trichotomie-normalisation}
+Soit \(\mathcal K\leadsto^\ast\mathcal L\) une normalisation accessible. Alors au moins l'une des conclusions suivantes est disponible :
+\begin{enumerate}[label=(\roman*)]
+    \item \([\mathcal K]_{\rm vis}=[\mathcal L]_{\rm vis}\) ;
+    \item un potentiel applicable a diminué strictement le long de la suite ;
+    \item un déclencheur visible renvoie à \(R\), \(H0\text{-B}^{+}\), \(U0_{\rm simple}\), \(C0\), ou à une sortie classée.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On lit la suite de normalisation pas par pas. Si tous les pas sont rédactionnels, les classes visibles initiale et finale coïncident. Sinon, soit le premier pas non rédactionnel est descendant, ce qui donne immédiatement une descente stricte ; soit il est révélateur, auquel cas le déclencheur est l'un des cas visibles listés dans la définition~\ref{def:pas-normalisation-certifie}. Il est alors traité par la brique correspondante du registre d'audit.
+\end{proof}
+
+\subsection{Neutralités détectables et neutralité parfaite}
+
+\begin{definition}[neutralité détectable]
+\label{def:neutralite-detectable}
+Une transition normalisée
+\[
+\mathcal K\leadsto\mathcal L
+\]
+est neutre si \(\Xi^+(\mathcal L)=\Xi^+(\mathcal K)\). Elle est détectable si
+\[
+[\mathcal K]_{\rm vis}\neq[\mathcal L]_{\rm vis}.
+\]
+Elle est alors classée selon le premier registre visible qui change : arêtes cycliques, germes actifs, cellules multicellulaires, frontières, ou blocs candidats.
+\end{definition}
+
+\begin{lemma}[neutralité détectable]
+\label{lem:neutralite-detectable}
+Toute neutralité détectable produit un renvoi certifié : changement d'arêtes vers \(R\), changement de germes vers \(H0\text{-B}^{+}\), changement multicellulaire vers \(C0\), changement de frontières ou de blocs candidats vers une sortie classée ou une relation de support plus petit.
+\end{lemma}
+
+\begin{proof}
+Si les arêtes changent alors, dans une suite neutre fermée par normalisation, une arête supprimée doit être restaurée ; on obtient une trace au sens de \(R\). Si les germes changent, on choisit le premier germe actif détruit et l'on applique \(H0\text{-B}^{+}\). Si le registre multicellulaire change, on prend le plus petit sous-support où les cellules diffèrent ; il est soit propre, et \(C0\) s'applique avec descente, soit global et redondant. Si une frontière ou un bloc candidat change, la relation de frontière ou le premier retour fournit directement un bloc somme nulle équilibré, donc une sortie classée ou une relation plus simple.
+\end{proof}
+
+\begin{lemma}[neutralité parfaite]
+\label{lem:neutralite-parfaite}
+Soient \(\mathcal K\) et \(\mathcal L\) deux configurations normalisées accessibles. Supposons que
+\[
+\Xi^+(\mathcal L)=\Xi^+(\mathcal K)
+\]
+et qu'aucune neutralité détectable n'apparaisse entre elles. Alors
+\[
+[\mathcal L]_{\rm vis}=[\mathcal K]_{\rm vis}.
+\]
+Par le lemme~\ref{lem:completude-visible}, \(\mathcal L\) ne contient donc aucune obstruction locale nouvelle relativement à \(\mathcal K\). Toute chirurgie réalisée entre \(\mathcal K\) et \(\mathcal L\) est alors soit rédactionnelle, soit redondante dans la classe visible.
+\end{lemma}
+
+\begin{proof}
+L'égalité de \(\Xi^+\) implique notamment l'égalité de \(\iota\). Par la définition~\ref{def:iota-canonique}, à invariants \(\Xi,\mathcal S,g,d_{\rm cert}\) fixés, cette égalité force l'égalité des classes visibles canoniques, sauf si la transition a changé un registre visible avant quotient. Ce dernier cas est précisément une neutralité détectable, exclue par hypothèse. Donc les classes visibles coïncident. La dernière assertion découle du lemme~\ref{lem:completude-visible}.
+
+\end{proof}
+
+\begin{definition}[segment visiblement neutre]
+\label{def:segment-visiblement-neutre}
+Un segment de trajectoire normalisée
+\[
+\mathcal K_0\leadsto \mathcal K_1\leadsto\cdots\leadsto\mathcal K_m
+\]
+est visiblement neutre si
+\[
+[\mathcal K_m]_{\rm vis}=[\mathcal K_0]_{\rm vis}
+\]
+et si aucun pas intermédiaire ne déclenche une neutralité détectable, une sortie classée ou une descente de potentiel.
+\end{definition}
+
+\begin{lemma}[contraction d'une neutralité parfaite]
+\label{lem:contraction-neutralite-parfaite}
+Soit
+\[
+\mathcal T=\bigl(\mathcal A\leadsto \mathcal K_0\leadsto\cdots\leadsto\mathcal K_m\leadsto \mathcal B\bigr)
+\]
+une trajectoire admissible dans une obstruction choisie minimale pour la longueur temporelle puis pour les potentiels du registre. Si le sous-segment \(\mathcal K_0\leadsto\cdots\leadsto\mathcal K_m\) est visiblement neutre, alors il peut être contracté : la trajectoire
+\[
+\mathcal T'=\bigl(\mathcal A\leadsto \mathcal K_0\leadsto \mathcal B\bigr)
+\]
+est encore admissible, sauf si l'on obtient déjà une sortie classée ou une descente. En particulier, un segment visiblement neutre non trivial ne peut pas appartenir à une obstruction terminale minimale.
+\end{lemma}
+
+\begin{proof}
+Comme \([\mathcal K_m]_{\rm vis}=[\mathcal K_0]_{\rm vis}\), la proposition~\ref{prop:completude-visible-renforcee} donne l'égalité de tous les prédicats nécessaires aux pas voisins. Le pas entrant \(\mathcal A\leadsto\mathcal K_0\) reste donc défini, et tout test local requis par le pas sortant depuis \(\mathcal K_m\) a la même valeur depuis \(\mathcal K_0\). Les frontières, supports, germes, cellules actives et marques de provenance vus par \(\mathcal B\) sont identiques modulo équivalence rédactionnelle.
+
+Si le raccordement direct échouait, l'échec serait l'un des prédicats visibles audités : perte de simplicité, frontière incompatible, germe modifié, enveloppe composite non enregistrée, premier retour ou relation de frontière. Cela donnerait une neutralité détectable, une sortie classée ou une descente, contrairement à l'hypothèse de neutralité visible du segment. Le raccordement est donc admissible.
+
+La contraction supprime \(m\) pas sans changer les extrémités visibles ni les sorties disponibles. Si \(m>0\), elle contredit la minimalité temporelle de l'obstruction. Ainsi une neutralité parfaite ne peut subsister que comme redondance supprimable.
+\end{proof}
+
+\begin{corollary}[neutralité parfaite égale redondance supprimable]
+\label{cor:neutralite-parfaite-redondance}
+Dans tout appel à \(C0.3\), le cas
+\[
+\Xi^+(\mathcal K'')=\Xi^+(\mathcal K),
+\qquad
+[\mathcal K'']_{\rm vis}=[\mathcal K]_{\rm vis},
+\]
+ne produit pas une nouvelle branche terminale. Il se contracte dans la trajectoire minimale ou contredit sa minimalité.
+\end{corollary}
+
+\begin{proof}
+C'est le lemme~\ref{lem:contraction-neutralite-parfaite} appliqué au segment de normalisation entre \(\mathcal K\) et \(\mathcal K''\).
+\end{proof}
+
+\subsection{Retours certifiés vers \texorpdfstring{\(U0_{\rm simple}\)}{U0simple}}
+\label{subsec:retours-certifies-u0}
+
+\begin{definition}[marque de provenance simple]
+\label{def:marque-provenance-simple}
+Lorsqu'une relation horizontale simple \(\mathcal U\) sort de \(U0_{\rm simple}\) vers \(C0\) par compensation laminaire multiple, le certificat composite reçoit une marque
+\[
+\rho(\mathcal C)=\operatorname{src}(\mathcal U),
+\]
+qui contient le support actif de \(\mathcal U\), ses composantes signées, ses frontières, et son niveau local. Cette marque appartient à \(\mathcal P\) et donc à la description visible complète.
+\end{definition}
+
+\begin{definition}[retour certifié]
+\label{def:retour-certifie-u0}
+Un retour de \(C0(\mathcal C)\) vers \(U0_{\rm simple}(\mathcal U')\) est certifié si l'une des conditions suivantes est vérifiée :
+\begin{enumerate}[label=(\roman*)]
+    \item \(\Xi(\mathcal U')<\Xi(\mathcal C)\) dans les coordonnées héritées du composite ;
+    \item le support actif de \(\mathcal U'\) est strictement plus petit que le support marqué par \(\rho(\mathcal C)\) ;
+    \item le nombre de composantes ou de croisements a strictement diminué ;
+    \item le registre de frontières ou de blocs candidats diffère, auquel cas la différence est une neutralité détectable au sens du lemme~\ref{lem:neutralite-detectable}.
+\end{enumerate}
+Un retour vers le même \(U0_{\rm simple}(\mathcal U)\), avec même support actif, mêmes composantes, mêmes frontières et même niveau, n'est pas un appel récursif : c'est une redondance visible.
+\end{definition}
+
+\begin{lemma}[absence de boucle simple-composite]
+\label{lem:absence-boucle-u0-c0}
+La chaîne
+\[
+U0_{\rm simple}(\mathcal U)
+\longrightarrow
+C0(\mathcal C_{\mathcal U})
+\longrightarrow
+U0_{\rm simple}(\mathcal U)
+\]
+ne peut pas constituer une boucle non descendante. Elle est soit redondante dans la classe visible, soit remplacée par un retour certifié vers une relation \(\mathcal U'\) de complexité strictement plus faible.
+\end{lemma}
+
+\begin{proof}
+La marque \(\rho(\mathcal C_{\mathcal U})\) fait partie de \(\operatorname{Vis}(\mathcal C_{\mathcal U})\). Si \(C0\) renvoie exactement la même relation \(\mathcal U\), avec mêmes frontières et même support, le retour ne change aucune donnée visible ; il est donc rédactionnel ou redondant. S'il renvoie une relation distincte, la différence est visible. Par la définition~\ref{def:retour-certifie-u0}, soit une coordonnée de complexité diminue, soit la différence déclenche une neutralité détectable, traitée par le lemme~\ref{lem:neutralite-detectable}. Dans aucun cas on n'obtient une boucle libre.
+\end{proof}
+
+\begin{definition}[potentiel augmenté de provenance]
+\label{def:potentiel-augmente-provenance}
+Dans un sous-problème marqué issu de
+\[
+U0_{\rm simple}(\mathcal U)\longrightarrow C0(\mathcal C_{\mathcal U}),
+\]
+on utilise le potentiel de contrôle
+\[
+\Omega_{\rm sc}(\mathcal K)
+=\bigl(\Xi(\mathcal K),\nu_\rho(\mathcal K),\iota(\mathcal K)\bigr),
+\]
+ordonné lexicographiquement, où \(\nu_\rho(\mathcal K)\) est le nombre de marques de provenance non déchargées encore actives dans le sous-problème. L'ouverture de la marque au moment du transfert \(U0_{\rm simple}\to C0\) n'est pas comptée comme une descente récursive ; en revanche, tout retour depuis \(C0\) doit soit diminuer \(\Xi\), soit décharger la marque, soit produire un changement visible détectable.
+\end{definition}
+
+\begin{lemma}[la marque \texorpdfstring{\(\rho\)}{rho} est une coordonnée, pas une interdiction]
+\label{lem:rho-coordonnee}
+Un retour certifié depuis un composite marqué ne peut pas reproduire le même appel \(U0_{\rm simple}\) avec le même potentiel augmenté \(\Omega_{\rm sc}\). Plus précisément, l'une des trois conclusions suivantes se produit :
+\begin{enumerate}[label=(\roman*)]
+    \item \(\Xi\) diminue strictement ;
+    \item la marque \(\rho\) est déchargée et le segment est contractible par le lemme~\ref{lem:contraction-neutralite-parfaite} ;
+    \item un registre visible change, donc le lemme~\ref{lem:neutralite-detectable} s'applique.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Soit \(\mathcal C\) un composite marqué par la signature source \(\rho=\operatorname{src}(\mathcal U)\). Si \(C0\) renvoie vers une relation \(\mathcal U'\) de support, composantes, frontières ou niveau plus simples, alors une coordonnée de \(\Xi\) diminue par définition du retour certifié. Si \(\mathcal U'\) a exactement la même signature visible que \(\mathcal U\), le retour ne crée pas un nouvel appel : il ferme la marque ouverte. Le segment complet \(\mathcal U\to\mathcal C\to\mathcal U\) est alors visiblement neutre et se contracte par le lemme~\ref{lem:contraction-neutralite-parfaite}. Enfin, si \(\mathcal U'\) diffère de \(\mathcal U\) sans descente de \(\Xi\), cette différence porte sur un registre visible inclus dans \(\rho\) ou dans les cellules actives ; elle est donc une neutralité détectable. Les trois cas excluent une boucle avec même \(\Omega_{\rm sc}\).
+\end{proof}
+
+\section{Carte logique, potentiels et anti-circularité}
+\label{sec:carte-logique-potentiels}
+
+Cette section résume la structure logique du package local. Elle ne contient pas de nouvelle preuve ; elle fixe les dépendances, les potentiels de descente et la règle anti-circularité utilisée dans les sections suivantes.
+
+\paragraph{Statut de cette section.}
+Cette section est une carte de lecture du package local. La proposition de cohérence des renvois résume les sorties établies dans les sections B--E ; sa vérification est donnée par les preuves locales correspondantes.
+
+\subsection{Carte logique des dépendances}
+
+Les quatre briques locales sont :
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0.
+\]
+Elles produisent deux lemmes globaux dérivés :
+\[
+H\text{-cycle}
+\qquad\text{et}\qquad
+H\text{-simple-P}.
+\]
+Plus précisément,
+\[
+R+C0+H0\text{-B}^{+}+U0_{\rm simple}
+\Longrightarrow
+H\text{-cycle},
+\]
+et
+\[
+U0_{\rm simple}+C0+H0\text{-B}^{+}
+\Longrightarrow
+H\text{-simple-P}.
+\]
+Le rôle de \(H\)-cycle est d'éliminer les orbites horizontales pures à bloc fixe. Le rôle de \(H\)-simple-P est d'éliminer les excursions déficitaires strictes et les horizontales à blocs variables.
+
+Le flux global est :
+\[
+\text{premier retour}
+\Longrightarrow
+\text{central / horizontal / déficitaire}.
+\]
+Les cas centraux sont exclus par maximalité du bloc \(C\). Les cas horizontaux et déficitaires alimentent le graphe d'états. Par finitude, toute obstruction persistante atteindrait une composante terminale. Les composantes terminales sont exclues par
+\[
+H\text{-simple-P}
+\qquad\text{et}\qquad
+H\text{-cycle}.
+\]
+Ainsi, une double-coupure réussit.
+
+\subsection{Registre des potentiels}
+
+Nous utilisons plusieurs potentiels locaux. Chacun est bien fondé et ordonné lexicographiquement.
+
+\paragraph{Potentiel des orbites cycliques.}
+Pour une orbite horizontale pure à bloc fixe, on utilise
+\[
+\Theta_R
+=
+\left(
+ t,
+ \chi_{\rm cyc},
+ |\operatorname{supp}_{\rm aff}^{\rm orb}|,
+ \mathcal S,
+ \kappa
+\right).
+\]
+Le lemme \(R\) produit soit une sortie classée, soit une diminution stricte de \(\Theta_R\).
+
+\paragraph{Potentiel des corridors primitifs.}
+Pour un corridor primitif \([a,b]\), on utilise
+\[
+\Theta_{\rm cor}
+=
+\left(
+ b-a,
+ \sum_{a<k<b}(d_k-d_a),
+ \mathcal S,
+ \kappa
+\right).
+\]
+La première coordonnée mesure la longueur temporelle du corridor. La seconde mesure son aire déficitaire au-dessus de sa base.
+
+\paragraph{Potentiel composite.}
+Pour un certificat composite cellulaire \(\mathcal C\), on utilise
+\[
+\Xi(\mathcal C)
+=
+\left(
+ |A|,
+ |\operatorname{supp}_{\rm act}(\mathcal C)|,
+ c(\mathcal C),
+ \kappa_{\rm cr}(\mathcal C),
+ h(\mathcal C),
+ \kappa_{\rm rest}(\mathcal C)
+\right).
+\]
+La position de \(\kappa_{\rm cr}\) avant \(h\) est essentielle : un uncrossing de deux composantes de même signe peut modifier la profondeur laminaire, mais diminue strictement le nombre de croisements.
+Tout appel récursif à \(C0\) doit vérifier
+\[
+\Xi'<\Xi.
+\]
+
+\paragraph{Potentiel raffiné de normalisation.}
+Pour les étapes de normalisation relative, on utilise
+\[
+\Xi^+
+=
+(\Xi,\mathcal S,g,d_{\rm cert},\iota).
+\]
+L'identifiant \(\iota\) choisit un représentant canonique parmi les configurations normalisées ayant les mêmes invariants précédents.
+
+\paragraph{Choix canonique de \(\iota\).}
+On quotient d'abord les descriptions finies par l'équivalence qui identifie deux descriptions représentant le même couple de cycles, les mêmes cellules actives et les mêmes frontières marquées. Sur l'ensemble quotient, on fixe un ordre total canonique \(\preceq_{\rm can}\). On définit \(\iota(\mathcal K)\) comme le rang du représentant de \(\mathcal K\) dans cet ordre. Ainsi, deux configurations normalisées ayant le même potentiel raffiné \(\Xi^+\) sont le même représentant canonique, sauf si la différence de descriptions définit une orbite neutre détectable.
+
+\subsection{Sorties classées}
+
+Une sortie est dite classée si elle appartient à l'une des catégories suivantes.
+\[
+\begin{array}{c|c|c}
+\textbf{Sortie} & \textbf{Critère} & \textbf{Traitement} \\
+\hline
+\text{Switch horizontal} & |Y_0|=q & \text{comparaison horizontale} \\
+\text{Promotion relative} & q<|Y_0|\le |Z|/2 & \text{montée dans le graphe d'états} \\
+\text{Capuchon déficitaire} & |Y_0|<q & \text{dynamique déficitaire} \\
+\text{Relation plus simple} & \text{potentiel local diminue} & \text{minimalité / induction} \\
+\text{Composite cellulaire} & \text{enveloppe non atomique} & C0\text{ avec }\Xi'<\Xi \\
+\text{Monodromie de germe} & \text{germe détruit} & H0\text{-B}^{+} \\
+\text{Trace d'arête} & \text{arête supprimée puis restaurée} & R
+\end{array}
+\]
+
+\subsection{Registre d'audit des renvois locaux}
+
+Le registre d'audit impose que chaque transfert entre briques soit accompagné d'une cible logique et d'une coordonnée de descente. Le tableau suivant n'est pas une preuve indépendante ; il sert de table de contrôle pour les preuves locales.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}}
+\textbf{Source} & \textbf{Déclencheur} & \textbf{Cible} & \textbf{Descente ou sortie} \\
+\hline
+\(R\) & trace séparable & comparaison directe & \(t'<t\) ou \(\chi'_{\rm cyc}<\chi_{\rm cyc}\) \\
+\(R\) & échec S1\(^{\flat}\) & \(H0\text{-B}^{+}\) ou \(C0\) & germe incident détruit, dépendance cellulaire propre ou sortie classée \\
+\(R\) & échec S2 ou S4 multicellulaire & \(C0\) & composite propre ; \(\Xi'<\Xi\) \\
+\(R\) & échec S3 & premier retour & bloc somme nulle équilibré ; sortie classée \\
+\(H0\text{-B}^{+}\) & germe détruit par cellule atomique & sortie locale & relation de frontière, switch, promotion, capuchon ou support plus petit \\
+\(H0\text{-B}^{+}\) & plusieurs cellules nécessaires & \(C0\) & enveloppe non atomique propre ; \(\Xi'<\Xi\) \\
+\(U0_{\rm simple}\) & uncrossing de signes opposés & relation plus simple & \(|\operatorname{supp}_{\rm act}'|<|\operatorname{supp}_{\rm act}|\) \\
+\(U0_{\rm simple}\) & uncrossing non simple & \(C0\) & sous-support propre ou baisse de \(\kappa_{\rm cr}\) \\
+\(U0_{\rm simple}\) & compensation laminaire multiple & \(C0\) marqué & marque \(\rho\) ; retour certifié par le lemme~\ref{lem:absence-boucle-u0-c0} \\
+\(C0.1\) & sous-famille équilibrée propre & \(C0\) ou sortie & \(|A'|<|A|\) \\
+\(C0.2\) & composantes croisées & \(C0\) ou sortie & support actif diminue, ou \(\kappa_{\rm cr}'<\kappa_{\rm cr}\) \\
+\(C0.3\) & chirurgie globale réussie & comparaison / \(R\) / \(H0\) / \(C0\) & \(\Xi\) ou \(\Xi^+\) diminue ; sinon neutralité détectable ou redondance \\
+\end{tabular}
+\normalsize
+\end{center}
+
+\begin{proposition}[cohérence des renvois locaux]
+\label{prop:coherence-renvois}
+Dans le package local, tout renvoi entre deux briques produit soit une sortie classée, soit une diminution stricte du potentiel approprié. En particulier, tout appel récursif à \(C0\) vérifie
+\[
+\Xi'<\Xi.
+\]
+\end{proposition}
+
+\begin{proof}[Vérification]
+Dans \(R\), une trace séparable diminue \(t\) ou \(\chi_{\rm cyc}\). Une trace non séparable renvoie à \(H0\text{-B}^{+}\), \(U0_{\rm simple}\), ou \(C0\). Dans le cas \(C0\), le composite obtenu est soit de potentiel strictement plus petit, soit non horizontal et directement classé.
+
+Dans \(H0\text{-B}^{+}\), une chirurgie atomique détruisant un germe donne une sortie classée. Si plusieurs cellules apparaissent, le cas ne relève plus de \(H0\text{-B}^{+}\) mais de \(C0\), avec enveloppe composite identifiée.
+
+Dans \(U0_{\rm simple}\), un croisement de signes opposés diminue le support actif tant que l'uncrossing reste simple. Si l'uncrossing sort du régime simple, il entre dans \(C0\) avec descente. Une compensation laminaire multiple quitte \(U0_{\rm simple}\) et devient un certificat composite cellulaire marqué par \(\rho\). Le lemme~\ref{lem:absence-boucle-u0-c0} interdit alors le retour non descendant vers la même relation simple : tout retour effectif est certifié par support plus petit, composantes plus simples, changement de frontières détectable, ou redondance visible.
+
+Dans \(C0\), les trois sous-lemmes internes garantissent la descente : \(C0.1\) diminue \(|A|\), \(C0.2\) diminue \(|\operatorname{supp}_{\rm act}|\) ou \(\kappa_{\rm cr}\), et \(C0.3\) diminue \(\Xi\), le spectre, ou renvoie à une obstruction locale déjà classée.
+
+Ainsi aucun renvoi local ne forme de boucle sans descente.
+\end{proof}
+
+\subsection{Convention sur les cas limites}
+
+Si, dans l'un des types I, II ou III de la classification des premiers retours, l'intervalle d'indices autorisé est vide, alors le type correspondant n'apparaît pas.
+
+En particulier, les cas limites
+\[
+m=1,\qquad a=0,\qquad a=1
+\]
+ne créent pas de nouveaux types de retours. Ils suppriment simplement certains cas de la classification.
+
+De même, si
+\[
+\omega=0,
+\]
+les deux cas horizontaux du Type I,
+\[
+\delta=0
+\qquad\text{et}\qquad
+\delta=\omega,
+\]
+coïncident.
+
+
+\section[Le lemme R : trace minimale d'une arête restaurée]{Le lemme \(R\) : trace minimale d'une arête restaurée}
+\label{sec:lemme-R}
+
+Cette section traite les orbites horizontales pures à bloc fixe. Le bloc actif ne change pas ;
+seules les adjacences cycliques changent. Le lemme \(R\) montre qu'une telle orbite ne peut
+pas être terminale : toute arête supprimée puis restaurée est soit court-circuitable, soit
+elle produit une obstruction locale déjà classée.
+
+\paragraph{Certificats finis du bloc \(R\).}
+Le bloc \(R\) utilise un protocole de shortcut fondé sur des certificats élémentaires finis. Chaque transition est encodée par un tuple explicite, et son support porteur est l'union déterministe des supports de ses champs. Les transitions intermédiaires sont séparables seulement si leur support porteur calculé est disjoint de l'ombre de la trace.
+
+\subsection{Orbites horizontales pures}
+
+Soit \(Y\subsetneq Z\) un bloc somme nulle fixé. Une \emph{orbite horizontale pure à bloc fixe}
+est une suite finie
+\[
+\mathbf\Gamma_0\to \mathbf\Gamma_1\to\cdots\to \mathbf\Gamma_t=\mathbf\Gamma_0
+\]
+où chaque
+\[
+\mathbf\Gamma_i=(\Gamma_{Y,i},\Gamma_{\overline Y,i})
+\]
+est un couple de cycles simples sur la partition fixe
+\[
+Z=Y\sqcup\overline Y.
+\]
+
+On pose
+\[
+E_i=E(\mathbf\Gamma_i),
+\]
+\[
+E_i^- = E_i\setminus E_{i+1},
+\qquad
+E_i^+ = E_{i+1}\setminus E_i.
+\]
+
+On définit les registres cycliques
+\[
+\mathcal E^- = \bigsqcup_{i=0}^{t-1}E_i^-,
+\qquad
+\mathcal E^+ = \bigsqcup_{i=0}^{t-1}E_i^+.
+\]
+
+Pour une arête orientée \(a\), on note
+\[
+\mu_-(a)=\#\{i:a\in E_i^-\},
+\qquad
+\mu_+(a)=\#\{i:a\in E_i^+\}.
+\]
+
+Le \emph{churn cyclique} de l'orbite est
+\[
+\chi_{\rm cyc}
+=
+\sum_a \min(\mu_-(a),\mu_+(a)).
+\]
+
+On définit aussi le support affecté total de l'orbite :
+\[
+\operatorname{supp}_{\rm aff}^{\rm orb}
+=
+\bigcup_{i=0}^{t-1}
+\operatorname{supp}_{\rm aff}(\mathbf\Gamma_i,\mathbf\Gamma_{i+1}).
+\]
+
+Comme
+\[
+\mathbf\Gamma_t=\mathbf\Gamma_0,
+\]
+toute arête supprimée au cours de l'orbite est restaurée au moins une fois. Ainsi, toute orbite
+non triviale possède une trace d'arête au sens défini ci-dessous. Comme l'orbite est cyclique,
+on choisit une origine temporelle de sorte qu'une suppression de l'arête considérée précède une
+restauration de cette même arête. On choisit ensuite une trace minimisant \(j-i\) dans cette
+représentation linéarisée.
+
+\subsection{Trace minimale et cellules extrêmes}
+
+Une \emph{trace d'arête} est une donnée
+\[
+e=(u,v)\in E_i^-,
+\qquad
+e\in E_j^+,
+\qquad
+i<j.
+\]
+Elle est dite \emph{minimale} si \(j-i\) est minimal parmi toutes les traces d'arêtes de
+l'orbite, et si \(e\) n'est pas restaurée entre \(i\) et \(j\).
+
+On note
+\[
+\mathcal C_i(e)
+\]
+une cellule de l'enveloppe de la chirurgie
+\[
+\mathbf\Gamma_i\to \mathbf\Gamma_{i+1}
+\]
+qui supprime l'arête \(e\), et
+\[
+\mathcal C_j(e)
+\]
+une cellule de l'enveloppe de la chirurgie
+\[
+\mathbf\Gamma_j\to \mathbf\Gamma_{j+1}
+\]
+qui restaure l'arête \(e\).
+
+Si l'une de ces enveloppes n'est pas atomique, la cellule est comprise comme la cellule
+multicellulaire contenant l'arête \(e\). Dans ce cas, l'analyse de non-atomicité est renvoyée
+au lemme \(C0\), avec descente stricte du potentiel composite.
+
+
+\subsection{Ombre, support porteur et séparabilité renforcée}
+
+Pour une cellule \(\mathcal C\), on note
+\[
+\operatorname{sh}(\mathcal C)
+\]
+son \emph{ombre}, c'est-à-dire l'ensemble des labels qui appartiennent au contenu échangé de la
+cellule ou qui sont incidents à une arête supprimée ou ajoutée par cette cellule. Ainsi l'ombre
+contient les frontières de recollement, les labels internes des chemins remplacés et tout label
+dont le germe peut être affecté par la cellule.
+
+Pour une trace \(e\), on pose
+\[
+\operatorname{Sh}(e)
+=
+\operatorname{sh}(\mathcal C_i(e))
+\cup
+\operatorname{sh}(\mathcal C_j(e)).
+\]
+Cette ombre est une donnée visible : elle est calculée à partir des arêtes supprimées et ajoutées,
+des frontières et des contenus cellulaires déjà présents dans \(\operatorname{Vis}\).
+
+
+\begin{definition}[certificat élémentaire fini d'une transition]
+\label{def:R-certificat-elementaire}
+Une transition cellulaire certifiée
+\[
+\mathfrak T:\Lambda\longrightarrow\Lambda'
+\]
+est encodée, dans le bloc \(R\), par un tuple fini
+\[
+\mathfrak T=
+(E^-,E^+,\mathfrak C,\mathfrak F,\mathfrak P,\mathfrak I,\mathfrak Q,\mathfrak S,\mathfrak D).
+\]
+Les champs ont le sens suivant.
+\begin{enumerate}[label=(\roman*)]
+    \item \(E^-\) et \(E^+\) sont les arêtes supprimées et ajoutées.
+    \item \(\mathfrak C\) est la famille des cellules actives, avec pour chacune ses chemins \(P^-\), \(P^+\), ses frontières et son écart.
+    \item \(\mathfrak F\) est la liste des frontières lues : frontières entrantes, sortantes, identifications de recollement et endpoints marqués.
+    \item \(\mathfrak P\) est la liste des chemins ou chaînes intervallaires lus par le certificat.
+    \item \(\mathfrak I\) est la liste des intervalles utilisés pour décider ordre cyclique, croisement, inclusion laminaire ou feuille.
+    \item \(\mathfrak Q\) est la liste des requêtes arithmétiques réellement utilisées : sommes, tailles, égalités, écarts, horizontalité et déficit.
+    \item \(\mathfrak S\) est le certificat de simplicité local. Il contient les arcs dont les sommes partielles sont inspectées, ou bien le premier retour minimal lorsque la simplicité échoue.
+    \item \(\mathfrak D\) est la liste des dépendances déclarées : cellules spectatrices, compatibilités de frontière, dépendances de recollement et indépendances utilisées.
+\end{enumerate}
+Aucun champ implicite n'est autorisé. Si une transition doit lire une donnée pour être certifiée, cette donnée doit apparaître dans l'un de ces champs.
+\end{definition}
+
+\begin{definition}[support d'un champ]
+\label{def:R-support-champ}
+Le support d'un objet fini \(X\), noté \(\operatorname{supp}(X)\), est défini par lecture syntaxique :
+\begin{enumerate}[label=(\roman*)]
+    \item une arête \((a,b)\) porte \(\{a,b\}\) ;
+    \item un chemin, une chaîne ou un intervalle porte l'ensemble des labels qui le composent, frontières incluses lorsqu'elles sont marquées ;
+    \item une cellule porte ses deux chemins, ses frontières, ses arêtes supprimées et ajoutées ;
+    \item une requête de somme, taille ou égalité porte exactement les labels des blocs ou chemins dont elle lit la valeur ;
+    \item un certificat de simplicité porte les labels des arcs inspectés, ou le segment du premier retour minimal en cas d'échec ;
+    \item une dépendance porte les labels des cellules, frontières et recollements qu'elle compare.
+\end{enumerate}
+Pour une famille finie \(\mathfrak X\), on pose
+\[
+\operatorname{supp}(\mathfrak X)=\bigcup_{X\in\mathfrak X}\operatorname{supp}(X).
+\]
+\end{definition}
+
+\begin{definition}[support porteur calculé d'une transition]
+\label{def:R-support-porteur}
+Soit
+\[
+\mathfrak T=(E^-,E^+,\mathfrak C,\mathfrak F,\mathfrak P,\mathfrak I,\mathfrak Q,\mathfrak S,\mathfrak D)
+\]
+un certificat élémentaire fini. Son \emph{support porteur} est défini par la formule déterministe
+\[
+\begin{aligned}
+\operatorname{Car}(\mathfrak T)
+={}&
+\operatorname{supp}(E^-)
+\cup\operatorname{supp}(E^+)
+\cup\operatorname{supp}(\mathfrak C)
+\cup\operatorname{supp}(\mathfrak F)\\
+&\cup\operatorname{supp}(\mathfrak P)
+\cup\operatorname{supp}(\mathfrak I)
+\cup\operatorname{supp}(\mathfrak Q)
+\cup\operatorname{supp}(\mathfrak S)
+\cup\operatorname{supp}(\mathfrak D).
+\end{aligned}
+\]
+En particulier,
+\[
+\operatorname{supp}_{\rm aff}(\mathfrak T)
+\subseteq
+\operatorname{supp}(E^-)
+\cup
+\operatorname{supp}(E^+)
+\subseteq
+\operatorname{Car}(\mathfrak T).
+\]
+\end{definition}
+
+\begin{lemma}[calculabilité finie du support porteur]
+\label{lem:R-car-calculable}
+Pour toute transition certifiée encodée par la définition~\ref{def:R-certificat-elementaire}, l'ensemble \(\operatorname{Car}(\mathfrak T)\) est fini, visible et calculable sans choix supplémentaire. De plus, si deux descriptions visibles coïncident sur les champs du tuple, elles donnent le même support porteur.
+\end{lemma}
+
+\begin{proof}
+Tous les champs du tuple sont finis : arêtes, cellules, frontières, chemins, intervalles, requêtes, certificats de simplicité et dépendances. Les règles de la définition~\ref{def:R-support-champ} associent à chacun un ensemble fini de labels par une opération syntaxique. La formule de la définition~\ref{def:R-support-porteur} est donc une union finie. Comme ces champs appartiennent à la description visible complète, le résultat est déterminé par \(\operatorname{Vis}\) et ne dépend pas d'une interprétation externe du certificat.
+\end{proof}
+
+\begin{remark}
+Une condition fondée seulement sur le support affecté interdirait
+\[
+\operatorname{Sh}(e)\cap\operatorname{supp}_{\rm aff}(\mathfrak T_h)=\varnothing.
+\]
+Une telle condition exclurait les modifications intermédiaires de l'ombre, mais pas les dépendances de
+lecture. Pour supprimer cette ambiguïté, le support porteur est calculé par la formule de la définition~\ref{def:R-support-porteur}, à partir d'un tuple fini. Une transition intermédiaire ne doit donc ni modifier ni lire l'ombre de la trace.
+\end{remark}
+
+Soit
+\[
+e=(u,v)\in E_i^-\cap E_j^+
+\]
+une trace minimale. On dit que cette trace est \emph{séparable} si les quatre conditions
+suivantes sont satisfaites.
+
+\paragraph{S1\(^{\flat}\) : absence de conflit porteur avec l'ombre.}
+Pour tout
+\[
+i<h<j,
+\]
+on a
+\[
+\operatorname{Sh}(e)\cap
+\operatorname{Car}(\mathfrak T_h)
+=
+\varnothing.
+\]
+Autrement dit, aucune chirurgie intermédiaire ne modifie ni ne lit une donnée portée par l'ombre
+des deux cellules extrêmes.
+
+\paragraph{S2 : compatibilité des cellules extrêmes.}
+Les cellules
+\[
+\mathcal C_i(e)
+\qquad\text{et}\qquad
+\mathcal C_j(e)
+\]
+sont inverses ou localement composables. Concrètement, si l'on retire simultanément ces deux
+cellules de la séquence, aucun sommet ne gagne deux successeurs, aucun sommet ne gagne deux
+prédécesseurs, et aucun sommet ne perd son unique successeur ou son unique prédécesseur.
+Après suppression simultanée des deux cellules, chaque sommet affecté conserve donc exactement
+un successeur et un prédécesseur ; les sommets non affectés restent inchangés.
+
+\paragraph{S3 : simplicité préservée.}
+Après retrait de
+\[
+\mathcal C_i(e)
+\qquad\text{et}\qquad
+\mathcal C_j(e),
+\]
+tous les cycles intermédiaires construits par le protocole de shortcut restent simples. Si l'un
+des cycles modifiés possède un retour prématuré, alors S3 échoue.
+
+\paragraph{S4 : indépendance des cellules spectatrices.}
+Si les chirurgies aux temps \(i\) ou \(j\) contiennent d'autres cellules, celles-ci restent des
+chirurgies certifiées indépendantes après suppression de
+\[
+\mathcal C_i(e)
+\qquad\text{et}\qquad
+\mathcal C_j(e).
+\]
+Si une autre cellule dépend de l'une de ces deux cellules, alors la trace n'est pas séparable.
+
+\subsection{Transitions réduites et protocole de shortcut}
+
+\begin{definition}[transition cellulaire réduite]
+\label{def:R-transition-reduite}
+Une transition cellulaire
+\[
+\mathfrak T_k:\mathbf\Gamma_k\longrightarrow \mathbf\Gamma_{k+1}
+\]
+est la donnée de ses arêtes supprimées \(E_k^-\), de ses arêtes ajoutées \(E_k^+\), et de sa
+famille de cellules certifiées \(\mathfrak C_k\). Si \(\mathcal B\subseteq\mathfrak C_k\), on définit
+la transition réduite
+\[
+\mathfrak T_k\setminus\mathcal B
+\]
+en retirant des registres \(E_k^-\) et \(E_k^+\) toutes les arêtes portées par les cellules de
+\(\mathcal B\), puis en gardant inchangées les cellules spectatrices. Cette transition réduite
+est dite admissible sur une configuration \(\Lambda\) si l'application des arêtes restantes à
+\(\Lambda\) donne encore un couple de cycles simples sur le même support de labels et si toutes
+les cellules spectatrices gardent leur certificat.
+\end{definition}
+
+Pour une trace \(e\) supprimée en \(i\) et restaurée en \(j\), on considère la suite d'instructions
+\[
+\widetilde{\mathfrak T}_k=
+\begin{cases}
+\mathfrak T_i\setminus\{\mathcal C_i(e)\},& k=i,\\
+\mathfrak T_j\setminus\{\mathcal C_j(e)\},& k=j,\\
+\mathfrak T_k,& k\notin\{i,j\}.
+\end{cases}
+\]
+On construit alors récursivement une suite candidate
+\[
+\widetilde{\mathbf\Gamma}_0,
+\widetilde{\mathbf\Gamma}_1,
+\dots,
+\widetilde{\mathbf\Gamma}_t
+\]
+par
+\[
+\widetilde{\mathbf\Gamma}_0=\mathbf\Gamma_0,
+\qquad
+\widetilde{\mathbf\Gamma}_{k+1}
+=\widetilde{\mathfrak T}_k(\widetilde{\mathbf\Gamma}_k),
+\]
+lorsque l'instruction est admissible. Cette suite candidate est appelée le \emph{shortcut}
+associé à la trace.
+
+
+\begin{lemma}[stabilité hors support porteur]
+\label{lem:R-stabilite-hors-ombre}
+Soit \(\Lambda\) et \(\Lambda'\) deux couples de cycles sur le même support de labels, et soit
+\(\mathfrak T\) une transition cellulaire certifiée. Supposons que \(\Lambda\) et \(\Lambda'\)
+coïncident sur toute la donnée visible portée par \(\operatorname{Car}(\mathfrak T)\), et que les
+différences éventuelles entre \(\Lambda\) et \(\Lambda'\) soient portées par un ensemble disjoint de
+\(\operatorname{Car}(\mathfrak T)\). Alors \(\mathfrak T\) est admissible sur \(\Lambda\) si et seulement
+si elle est admissible sur \(\Lambda'\), sauf si le test de simplicité global échoue. Dans ce
+dernier cas, l'échec est visible comme un premier retour.
+\end{lemma}
+
+\begin{proof}
+Par définition du support porteur, la transition \(\mathfrak T\) ne lit, pour établir son certificat,
+que des données incluses dans \(\operatorname{Car}(\mathfrak T)\) : germes affectés, frontières, chemins,
+sommes, tailles, dépendances de cellules et tests de recollement. Ces données sont identiques
+dans \(\Lambda\) et \(\Lambda'\). Les degrés entrants et sortants obtenus après suppression et ajout
+des arêtes sont donc les mêmes. Les labels hors du support porteur ne sont ni modifiés ni lus
+par le certificat de \(\mathfrak T\). Il ne reste qu'un défaut possible : une collision globale de
+sommes partielles dans le cycle recombiné. Par définition, une telle collision est un premier
+retour et figure dans les prédicats visibles de simplicité.
+\end{proof}
+
+
+\begin{lemma}[intersection intermédiaire avec l'ombre]
+\label{lem:R-intersection-ombre}
+Soit \(e=(u,v)\) une trace minimale supprimée au temps \(i\) et restaurée au temps \(j\). S'il existe \(i<h<j\) tel que
+\[
+\operatorname{Sh}(e)\cap\operatorname{Car}(\mathfrak T_h)\ne\varnothing,
+\]
+alors l'une des conclusions suivantes se produit :
+\begin{enumerate}[label=(\alph*)]
+    \item une trace plus courte ou une réduction directe du churn est disponible ;
+    \item une monodromie de germe relève de \(H0\text{-B}^{+}\) ;
+    \item une relation de frontière donne une sortie classée ;
+    \item une dépendance cellulaire propre donne un appel à \(C0\) avec \(\Xi'<\Xi\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choisissons
+\[
+x\in\operatorname{Sh}(e)\cap\operatorname{Car}(\mathfrak T_h)
+\]
+avec \(h\) minimal dans l'intervalle \((i,j)\). Comme \(\operatorname{Car}(\mathfrak T_h)\) est une union explicite de champs, l'appartenance de \(x\) possède une origine syntaxique minimale : \(E^-\cup E^+\), cellule, frontière, chemin, intervalle, requête arithmétique, certificat de simplicité ou dépendance.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{p{0.21\linewidth}|p{0.24\linewidth}|p{0.24\linewidth}|p{0.18\linewidth}}
+Position de \(x\) dans \(\operatorname{Sh}(e)\) & Origine dans \(\operatorname{Car}(\mathfrak T_h)\) & Mécanisme forcé & Sortie ou descente \\
+\hline
+Endpoint \(u\) ou \(v\) & arête affectée, frontière ou germe lu & le germe incident à la trace est modifié ou certifié par un voisin différent & \(H0\text{-B}^{+}\) ou trace plus courte \\
+Frontière d'une cellule extrême & frontière lue ou recollement comparé & deux recollements concurrents imposent une égalité de chemins de frontière & relation de frontière, puis sortie classée \\
+Label interne d'un chemin extrême & arête affectée ou chemin lu & partage d'un segment actif entre la cellule extrême et la transition intermédiaire & trace plus courte, churn plus petit, ou composite propre \\
+Cellule spectatrice aux temps \(i\) ou \(j\) & dépendance ou indépendance déclarée & la cellule spectatrice dépend d'une cellule supprimée par le shortcut & échec de S4 ou \(C0\) sur moins de cellules \\
+Label seulement lu par une requête de somme ou de taille & champ \(\mathfrak Q\) & le plus petit sous-chemin lu dans l'ombre fournit une égalité additive propre & bloc classé ou sous-composite avec \(\Xi'<\Xi\) \\
+Label seulement lu par un certificat de simplicité & champ \(\mathfrak S\) & le segment inspecté contient soit un premier retour, soit un arc de simplicité propre & sortie classée ou relation plus simple \\
+Label seulement lu par une dépendance de recollement & champ \(\mathfrak D\) & le recollement intermédiaire n'est pas indépendant des cellules extrêmes & composite propre ou relation de frontière
+\end{tabular}
+\end{center}
+
+Les lignes de la table sont exhaustives. En effet, \(x\in\operatorname{Sh}(e)\) signifie que \(x\) est endpoint, frontière, label interne d'une cellule extrême ou label d'une cellule spectatrice enregistrée par les deux événements extrêmes. D'autre part, \(x\in\operatorname{Car}(\mathfrak T_h)\) ne peut provenir que des champs listés dans la définition~\ref{def:R-support-porteur}. Chaque combinaison est donc couverte par l'une des lignes, après fusion des cas symétriques prédécesseur/successeur.
+
+Dans les trois premières lignes, si une arête supprimée après \(i\) est restaurée avant \(j\), ou si une arête restaurée par \(\mathcal C_j(e)\) est déjà manipulée avant \(j\), on obtient une trace strictement plus courte que \((i,j)\), sauf si les deux occurrences opposées s'annulent dans le registre, auquel cas le churn diminue directement. Si le conflit touche un germe ou une frontière, il déclenche respectivement \(H0\text{-B}^{+}\) ou une relation de frontière classée.
+
+Dans les quatre dernières lignes, la transition intermédiaire ne peut pas être indépendante des cellules extrêmes : elle lit une somme, une simplicité ou une dépendance dont un sous-objet non vide appartient à l'ombre. On prend ce sous-objet minimal. S'il n'est pas horizontal équilibré, l'équilibrage du bloc associé donne un switch horizontal, une promotion relative ou un capuchon déficitaire. S'il est horizontal équilibré, il forme un composite propre : soit le nombre de cellules actives baisse, soit le support actif baisse, soit le nombre de composantes baisse. Dans tous les cas récursifs,
+\[
+\Xi'<\Xi.
+\]
+\end{proof}
+
+\begin{lemma}[shortcut formel d'une trace séparable]
+\label{lem:R-shortcut-formel}
+Soit
+\[
+\mathbf\Gamma_0\to\mathbf\Gamma_1\to\cdots\to\mathbf\Gamma_t
+\]
+une suite de chirurgies, et soit \(e=(u,v)\) une trace minimale supprimée au temps \(i\) puis
+restaurée au temps \(j\), avec \(i<j\). Si S1\(^{\flat}\)--S4 sont satisfaites, alors le shortcut
+\[
+\widetilde{\mathbf\Gamma}_0\to
+\widetilde{\mathbf\Gamma}_1\to\cdots\to
+\widetilde{\mathbf\Gamma}_t
+\]
+est bien défini et vérifie les propriétés suivantes.
+\begin{enumerate}[label=(\alph*)]
+    \item Le support de labels et la partition \(Z=Y\sqcup\overline Y\) sont inchangés.
+    \item Chaque sommet possède exactement un prédécesseur et un successeur à chaque temps.
+    \item Tous les couples de cycles intermédiaires sont simples.
+    \item Les cellules spectatrices aux temps \(i\) et \(j\) restent certifiées.
+    \item Les extrémités visibles coïncident :
+    \[
+    \operatorname{Vis}(\widetilde{\mathbf\Gamma}_0)
+    =
+    \operatorname{Vis}(\mathbf\Gamma_0),
+    \qquad
+    \operatorname{Vis}(\widetilde{\mathbf\Gamma}_t)
+    =
+    \operatorname{Vis}(\mathbf\Gamma_t).
+    \]
+    \item Le registre d'événements du shortcut est un sous-registre du registre initial ; plus précisément, les événements
+    \[
+    e\in E_i^-,
+    \qquad
+    e\in E_j^+
+    \]
+    disparaissent, et aucun nouvel événement d'arête n'est créé.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On suit la construction récursive des instructions \(\widetilde{\mathfrak T}_k\).
+
+Aux temps \(i\) et \(j\), la condition S2 donne exactement l'assertion de degré : après retrait
+simultané des deux cellules extrêmes, aucun label ne perd son unique prédécesseur ou successeur
+et aucun label n'en gagne deux. La condition S4 garantit que les autres cellules présentes à ces
+deux temps ne dépendaient pas des cellules supprimées ; elles restent donc admissibles au sens de
+la définition~\ref{def:R-transition-reduite}.
+
+Entre \(i\) et \(j\), la seule différence possible entre la suite initiale et le shortcut est portée
+par l'ombre \(\operatorname{Sh}(e)\). Par S1\(^{\flat}\), aucune transition intermédiaire n'a de support
+porteur dans cette ombre : elle ne la modifie pas et ne la lit pas. Le lemme~\ref{lem:R-stabilite-hors-ombre} permet donc d'appliquer
+les mêmes transitions intermédiaires au shortcut. Les transitions avant \(i\) et après \(j\) sont
+identiques à celles de la suite initiale.
+
+La simplicité de tous les états construits est précisément S3. Le support de labels ne change
+pas, car aucune transition réduite ne supprime ou n'ajoute de label : elle ne fait que modifier
+ou conserver des arêtes sur le même ensemble de sommets. La partition est fixe dans une orbite
+horizontale pure.
+
+Il reste les extrémités. La cellule \(\mathcal C_i(e)\) est l'unique événement extrême qui supprime
+\(e\), et \(\mathcal C_j(e)\) l'unique événement extrême qui restaure \(e\) dans la trace choisie.
+Leur retrait simultané conserve l'arête \(e\) sur tout l'intervalle. Hors de l'ombre, toutes les
+transitions sont inchangées ; sur l'ombre, S2 impose que le bilan local des prédécesseurs et
+successeurs aux extrémités est le même. Les extrémités visibles coïncident donc.
+
+Enfin, la transition réduite s'obtient en retirant des événements d'arêtes, jamais en en ajoutant.
+Le registre final est donc un sous-registre du registre initial, avec disparition explicite des deux
+occurrences de \(e\). Aucun nouvel événement n'est créé.
+\end{proof}
+
+\begin{lemma}[monotonie du churn sous shortcut]
+\label{lem:R-monotonie-churn}
+Dans la situation du lemme~\ref{lem:R-shortcut-formel}, après suppression éventuelle des
+transitions vides, l'une des deux conclusions suivantes vaut :
+\[
+t'<t
+\]
+ou
+\[
+\chi_{\rm cyc}'<\chi_{\rm cyc}.
+\]
+Plus précisément, si la longueur ne diminue pas, alors la contribution de l'arête \(e\) au churn
+cyclique baisse exactement de \(1\), et la contribution de toute autre arête ne peut pas augmenter.
+\end{lemma}
+
+\begin{proof}
+Si une instruction \(\widetilde{\mathfrak T}_k\) devient vide, on la supprime de la suite ; la longueur
+temporelle diminue. Supposons donc qu'aucune transition ne soit supprimée.
+
+Par le lemme~\ref{lem:R-shortcut-formel}, les nouveaux registres d'événements sont des
+sous-registres des anciens. Pour l'arête tracée \(e\), on a
+\[
+\mu_-'(e)=\mu_-(e)-1,
+\qquad
+\mu_+'(e)=\mu_+(e)-1.
+\]
+Comme \(\mu_-(e)\ge 1\) et \(\mu_+(e)\ge 1\),
+\[
+\min(\mu_-'(e),\mu_+'(e))
+=
+\min(\mu_-(e),\mu_+(e))-1.
+\]
+Pour toute autre arête \(a\), les multiplicités \(\mu_-'(a)\) et \(\mu_+'(a)\) sont inférieures ou
+égales aux multiplicités initiales. Donc
+\[
+\min(\mu_-'(a),\mu_+'(a))
+\le
+\min(\mu_-(a),\mu_+(a)).
+\]
+En sommant sur toutes les arêtes, on obtient \(\chi_{\rm cyc}'<\chi_{\rm cyc}\).
+\end{proof}
+
+\subsection{Énoncé du lemme \texorpdfstring{\(R\)}{R}}
+
+\begin{lemma}[trace minimale d'une arête restaurée]
+\label{lem:R}
+Soit
+\[
+\mathbf\Gamma_0\to\mathbf\Gamma_1\to\cdots\to\mathbf\Gamma_t=\mathbf\Gamma_0
+\]
+une orbite horizontale pure à bloc fixe, choisie minimale pour le potentiel
+\[
+\Theta_R=
+\left(
+ t,
+ \chi_{\rm cyc},
+ |\operatorname{supp}_{\rm aff}^{\rm orb}|,
+ \mathcal S,
+ \kappa
+\right).
+\]
+
+Soit
+\[
+e=(u,v)\in E_i^-,
+\qquad
+e\in E_j^+
+\]
+une trace minimale d'arête.
+
+Alors l'une des deux alternatives suivantes se produit.
+\begin{enumerate}
+    \item La trace est séparable au sens S1\(^{\flat}\)--S4. Dans ce cas, elle donne une suite de comparaison fermée. Après éventuelle normalisation relative, on obtient soit une sortie locale classée, soit
+    \[
+    t'<t
+    \]
+    ou
+    \[
+    \chi'_{\rm cyc}<\chi_{\rm cyc}.
+    \]
+
+    \item La trace n'est pas séparable. Dans ce cas, l'échec de l'une des conditions S1\(^{\flat}\)--S4 produit une sortie locale classée, ou renvoie à l'une des briques
+    \[
+    H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0
+    \]
+    avec descente du potentiel approprié. En particulier, tout appel à \(C0\) se fait sur un composite \(\mathcal C'\) vérifiant
+    \[
+    \Xi(\mathcal C')<\Xi(\mathcal C).
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Soit
+\[
+e=(u,v)\in E_i^-,
+\qquad
+e\in E_j^+
+\]
+une trace minimale.
+
+\subsubsection*{Cas 1 : la trace est séparable}
+
+Supposons que S1\(^{\flat}\)--S4 soient satisfaites. Le lemme~\ref{lem:R-shortcut-formel}
+construit une suite de comparaison fermée, sur le même support de labels, avec les mêmes
+extrémités visibles. Le lemme~\ref{lem:R-monotonie-churn} donne alors
+\[
+t'<t
+\qquad\text{ou}\qquad
+\chi'_{\rm cyc}<\chi_{\rm cyc}.
+\]
+Cela contredit la minimalité de l'orbite initiale, sauf si la normalisation relative de la suite de
+comparaison déclenche une sortie locale classée. Dans ce dernier cas, la trace n'est pas terminale.
+
+Il reste seulement à préciser que la normalisation ne réintroduit pas une neutralité indétectée.
+Par la complétude visible de la section~\ref{sec:configurations-normalisation}, tout changement
+de spectre, de germe, d'enveloppe ou de support actif est visible. Si le spectre baisse, on obtient
+une réduction. Si un germe actif est détruit, on applique \(H0\text{-B}^{+}\). Si une enveloppe non
+atomique apparaît, on applique \(C0\) à un composite porté par l'ombre du shortcut ou par un
+sous-support propre ; dans les deux cas, une coordonnée de \(\Xi\) diminue. Si rien de visible ne
+change, le segment est une neutralité parfaite et se contracte par le corollaire~\ref{cor:neutralite-parfaite-redondance}.
+
+\subsubsection*{Cas 2 : la trace n'est pas séparable}
+
+Au moins l'une des conditions S1\(^{\flat}\)--S4 échoue.
+
+
+\paragraph{Échec de S1\(^{\flat}\).}
+Il existe
+\[
+i<h<j
+\]
+tel que
+\[
+\operatorname{Sh}(e)\cap\operatorname{Car}(\mathfrak T_h)
+\ne
+\varnothing.
+\]
+On applique le lemme~\ref{lem:R-intersection-ombre}. Il donne soit une trace plus courte ou
+une réduction directe du churn, soit une monodromie de germe traitée par \(H0\text{-B}^{+}\),
+soit une relation de frontière donnant une sortie classée, soit un composite propre traité par
+\(C0\) avec \(\Xi'<\Xi\). Ainsi l'échec de S1\(^{\flat}\) ne peut pas être terminal.
+
+\paragraph{Échec de S2.}
+Les cellules extrêmes ne sont pas localement composables. Si elles sont atomiques, leur
+incompatibilité donne une relation de frontière. Plus précisément, si le successeur de \(u\) est
+changé de \(r\) en \(r'\), l'enveloppe atomique donne une relation du type
+\[
+\sigma(rA)=\sigma(r'B).
+\]
+Si le prédécesseur de \(v\) est changé de \(\ell\) en \(\ell'\), on obtient la relation symétrique
+\[
+\sigma(A\ell)=\sigma(B\ell').
+\]
+Après équilibrage du bloc somme nulle correspondant, on obtient l'une des sorties classées :
+\[
+|Y_0|=q
+\Rightarrow
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\Rightarrow
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\Rightarrow
+\text{capuchon déficitaire}.
+\]
+Si l'incompatibilité dépend de plusieurs cellules, alors l'enveloppe est non atomique. L'enveloppe
+obtenue est un composite propre relativement aux cellules extrêmes ; l'appel au lemme \(C0\)
+vérifie donc \(\Xi'<\Xi\), sauf si le composite obtenu n'est pas horizontal équilibré, auquel cas
+il est classé directement.
+
+\paragraph{Échec de S3.}
+Le shortcut construit par transitions réduites produit un cycle non simple. Il existe donc deux
+sommets partiels égaux
+\[
+Q_s=Q_t,
+\qquad
+s<t.
+\]
+Le segment intermédiaire
+\[
+B_0=(q_{s+1},\dots,q_t)
+\]
+est somme nulle. Après équilibrage
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2,
+\end{cases}
+\]
+on obtient, selon la taille de \(Y_0\), un switch horizontal, une promotion relative ou un
+capuchon déficitaire.
+
+\paragraph{Échec de S4.}
+Une cellule spectatrice aux temps \(i\) ou \(j\) dépend de
+\[
+\mathcal C_i(e)
+\qquad\text{ou}\qquad
+\mathcal C_j(e).
+\]
+L'enveloppe n'est donc pas atomiquement séparable. On applique \(C0\) à un composite de
+potentiel strictement plus petit si ce composite est horizontal équilibré. S'il ne l'est pas, il est
+classé directement comme switch horizontal, promotion relative, capuchon déficitaire ou relation
+de frontière.
+
+Dans tous les cas, la trace non séparable produit une sortie classée ou une descente de potentiel.
+Cela achève la preuve du lemme.
+\end{proof}
+
+\begin{corollary}[absence d'orbite horizontale pure terminale]
+\label{cor:H-cycle}
+Il n'existe pas d'orbite horizontale pure terminale à bloc fixe.
+\end{corollary}
+
+\begin{proof}
+Toute orbite horizontale pure non triviale contient une arête supprimée puis restaurée. Choisissons
+une trace minimale d'une telle arête. Le lemme~\ref{lem:R} montre que cette trace est soit
+court-circuitable, soit réductrice. Dans les deux cas, l'orbite n'est pas terminale.
+\end{proof}
+
+\section[Le lemme H0-B+ : destruction d'un germe par chirurgie atomique]{Le lemme \(H0\text{-B}^{+}\) : destruction d'un germe par chirurgie atomique}
+
+Cette section traite le cas où une chirurgie atomique modifie le germe orienté d'un label.
+Le but est de montrer qu'une telle monodromie locale produit nécessairement une sortie déjà
+classée : switch horizontal, promotion relative, capuchon déficitaire, relation plus simple,
+ou réduction de churn déjà couverte par la théorie précédente.
+
+\subsection{Cadre}
+
+Soit
+\[
+\mathbf\Gamma=(\Gamma_Y,\Gamma_{\overline Y})
+\]
+un couple de cycles simples sur la partition
+\[
+Z=Y\sqcup \overline Y.
+\]
+
+Soit
+\[
+\mathbf\Gamma\longrightarrow \mathbf\Gamma'
+\]
+une chirurgie atomique certifiée au niveau local
+\[
+q=|Y|.
+\]
+
+On note
+\[
+E^-=
+E(\mathbf\Gamma)\setminus E(\mathbf\Gamma'),
+\qquad
+E^+=
+E(\mathbf\Gamma')\setminus E(\mathbf\Gamma).
+\]
+
+Soit \(z\in Z\). Son germe orienté dans \(\mathbf\Gamma\) est
+\[
+g_{\mathbf\Gamma}(z)
+=
+\bigl(
+\operatorname{pred}_{\mathbf\Gamma}(z),
+z,
+\operatorname{succ}_{\mathbf\Gamma}(z)
+\bigr).
+\]
+
+Si
+\[
+g_{\mathbf\Gamma}(z)\neq g_{\mathbf\Gamma'}(z),
+\]
+alors, par définition du support affecté,
+\[
+z\in
+\operatorname{supp}_{\rm aff}(\mathbf\Gamma,\mathbf\Gamma').
+\]
+
+\subsection{Convention sur les cellules atomiques}
+
+La chirurgie étant atomique, son enveloppe comporte une unique cellule équilibrée.
+
+On écrit cette cellule sous la forme
+\[
+P^-\rightsquigarrow P^+,
+\]
+avec
+\[
+\sigma(P^-)=\sigma(P^+).
+\]
+
+Dans cette section, les chemins \(P^-\) et \(P^+\) désignent les \emph{contenus échangés}.
+Les frontières extérieures de recollement sont marquées séparément. Ainsi, un label \(z\)
+peut être :
+
+\begin{itemize}
+    \item soit dans le contenu échangé \(P^-\cup P^+\) ;
+    \item soit une frontière de recollement ;
+    \item soit non affecté.
+\end{itemize}
+
+Cette convention rend disjoints les cas traités ci-dessous.
+
+Si, au cours de l'analyse, plusieurs cellules sont nécessaires pour décrire l'opération, alors
+on n'est plus dans le cadre du présent lemme. Le cas relève du lemme \(C0\).
+
+\subsection{Énoncé}
+
+\begin{lemma}[chirurgie atomique détruisant un germe]
+\label{lem:H0Bplus}
+Soit
+\[
+\mathbf\Gamma\to \mathbf\Gamma'
+\]
+une chirurgie atomique certifiée. Supposons qu'elle détruise le germe d'un label \(z\), c'est-à-dire
+\[
+g_{\mathbf\Gamma}(z)\neq g_{\mathbf\Gamma'}(z).
+\]
+
+Alors l'une des sorties suivantes se produit :
+\begin{enumerate}
+    \item une réduction de churn déjà couverte par le traitement de \(\chi>0\) ;
+    \item un switch horizontal ;
+    \item une promotion relative ;
+    \item un capuchon déficitaire ;
+    \item une relation de support plus petit.
+\end{enumerate}
+
+Si l'analyse fait apparaître une enveloppe non atomique, le cas sort du présent lemme et relève
+du lemme \(C0\), avec descente du potentiel composite.
+\end{lemma}
+
+\begin{proof}
+Supposons
+\[
+g_{\mathbf\Gamma}(z)\neq g_{\mathbf\Gamma'}(z).
+\]
+Alors
+\[
+z\in
+\operatorname{supp}_{\rm aff}(\mathbf\Gamma,\mathbf\Gamma').
+\]
+
+Comme la chirurgie est atomique, il n'y a que deux cas internes au lemme :
+\[
+z\in P^-\cup P^+
+\]
+ou bien \(z\) est une frontière de recollement.
+
+\subsubsection*{Cas A : \(z\) appartient au contenu échangé}
+
+Supposons
+\[
+z\in P^-\cup P^+.
+\]
+
+La cellule atomique porte la relation locale
+\[
+\sigma(P^-)=\sigma(P^+).
+\]
+
+On distingue trois sous-cas.
+
+\paragraph{A1. Occurrence opposée dans le registre global.}
+
+Si \(z\) possède une occurrence de signe opposé dans le registre global, alors on est dans le
+cas de churn :
+\[
+\chi>0.
+\]
+Par le lemme~\ref{lem:reduction-churn}, on obtient soit
+\[
+\chi\downarrow,
+\]
+soit une sortie locale déjà classée :
+\[
+\text{switch horizontal},
+\qquad
+\text{promotion relative},
+\qquad
+\text{capuchon déficitaire},
+\qquad
+\text{relation plus simple}.
+\]
+
+Ce cas n'introduit pas de nouvelle brique locale.
+
+\paragraph{A2. Multiplicité résiduelle du même côté.}
+
+Si, après réduction du churn, \(z\) apparaît plusieurs fois du même côté, alors on obtient un
+défaut résiduel
+\[
+\Delta>0.
+\]
+
+Ce phénomène ne peut pas apparaître dans un registre simple d'excursion, où l'on a déjà
+\[
+\chi=0\Longrightarrow \Delta=0.
+\]
+
+S'il apparaît dans un certificat composite hors registre simple, il est renvoyé au collecteur
+\(C0\), avec descente du potentiel approprié.
+
+\paragraph{A3. Occurrence unique non annulée.}
+
+Supposons enfin que \(z\) apparaisse une seule fois d'un seul côté du registre. Alors \(z\)
+fait simplement partie de la relation locale portée par la cellule atomique.
+
+L'égalité
+\[
+\sigma(P^-)=\sigma(P^+)
+\]
+définit une tentative de switch local.
+
+Si cette tentative réussit, on obtient une configuration de comparaison. Selon son niveau,
+elle est horizontale ou réductrice.
+
+Si cette tentative échoue, le chemin recombiné possède un premier retour. Ce premier retour
+produit un bloc somme nulle canonique \(B_0\), porté par le segment de retour du chemin recombiné.
+On l'équilibre en posant
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2.
+\end{cases}
+\]
+
+On classe alors au niveau local \(q=|Y|\) :
+\[
+|Y_0|=q
+\quad\Longrightarrow\quad
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\quad\Longrightarrow\quad
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\quad\Longrightarrow\quad
+\text{capuchon déficitaire}.
+\]
+
+Ainsi le cas A est toujours réducteur ou déjà classé.
+
+\subsubsection*{Cas B : \(z\) est une frontière de recollement}
+
+Supposons maintenant
+\[
+z\notin P^-\cup P^+.
+\]
+Comme le germe de \(z\) change, \(z\) est une frontière de recollement.
+
+\paragraph{B1. Changement de successeur.}
+
+Supposons que le successeur de \(z\) change :
+\[
+\operatorname{succ}_{\mathbf\Gamma}(z)=r,
+\qquad
+\operatorname{succ}_{\mathbf\Gamma'}(z)=r',
+\]
+avec
+\[
+r\neq r'.
+\]
+
+Alors
+\[
+(z,r)\in E^-,
+\qquad
+(z,r')\in E^+.
+\]
+
+Dans l'enveloppe atomique, ces deux arêtes ouvrent deux chemins concurrents
+\[
+rA=(r,a_1,\dots,a_s),
+\]
+\[
+r'B=(r',b_1,\dots,b_t),
+\]
+ayant la même frontière terminale.
+
+L'équilibre de la cellule atomique donne alors
+\[
+\sigma(rA)=\sigma(r'B),
+\]
+c'est-à-dire
+\[
+r+\sum_{i=1}^{s}a_i
+=
+r'+\sum_{j=1}^{t}b_j.
+\]
+
+Cette relation de frontière est une relation signée locale. Elle produit soit directement un
+switch local, soit, si la recombinaison géométrique échoue, un bloc somme nulle canonique \(B_0\)
+porté par le premier retour du chemin recombiné. Dans les deux cas, après équilibrage,
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2,
+\end{cases}
+\]
+on classe comme précédemment :
+\[
+|Y_0|=q
+\Rightarrow
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\Rightarrow
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\Rightarrow
+\text{capuchon déficitaire}.
+\]
+
+\paragraph{B2. Changement de prédécesseur.}
+
+Le cas où le prédécesseur de \(z\) change est symétrique. Supposons
+\[
+\operatorname{pred}_{\mathbf\Gamma}(z)=\ell,
+\qquad
+\operatorname{pred}_{\mathbf\Gamma'}(z)=\ell',
+\]
+avec
+\[
+\ell\neq \ell'.
+\]
+
+L'enveloppe atomique donne alors deux chemins concurrents
+\[
+A\ell=(a_1,\dots,a_s,\ell),
+\]
+\[
+B\ell'=(b_1,\dots,b_t,\ell'),
+\]
+ayant la même frontière initiale.
+
+L'équilibre local donne
+\[
+\sigma(A\ell)=\sigma(B\ell'),
+\]
+c'est-à-dire
+\[
+\sum_{i=1}^{s}a_i+\ell
+=
+\sum_{j=1}^{t}b_j+\ell'.
+\]
+
+Comme dans le cas précédent, cette relation de frontière produit soit directement un switch local,
+soit, si la recombinaison géométrique échoue, un bloc somme nulle canonique \(B_0\). On équilibre ce
+bloc en \(Y_0\), puis on classe au niveau \(q=|Y|\) :
+\[
+|Y_0|=q
+\Rightarrow
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\Rightarrow
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\Rightarrow
+\text{capuchon déficitaire}.
+\]
+
+\subsubsection*{Cas C : inversion locale}
+
+Une inversion locale du germe n'est pas un mécanisme atomique indépendant.
+
+Si le germe de \(z\) est inversé, alors :
+\begin{itemize}
+    \item soit \(z\) appartient au contenu échangé, et l'on est dans le cas A ;
+    \item soit \(z\) est une frontière de recollement, et l'on est dans le cas B ;
+    \item soit plusieurs cellules sont impliquées, auquel cas l'enveloppe n'est pas atomique et
+    le cas relève de \(C0\).
+\end{itemize}
+
+Ainsi il n'existe pas de troisième cas atomique.
+
+Tous les cas possibles donnent donc une sortie classée, une relation plus simple, ou une
+réduction déjà couverte par la théorie du churn. Cela prouve le lemme.
+\end{proof}
+\section[Le lemme U0 simple : relations horizontales simples transportées]{Le lemme \(U0_{\rm simple}\) : relations horizontales simples transportées}
+
+Cette section traite les relations horizontales simples, après élimination du churn et des
+défauts multiplicatifs résiduels. Le but est de montrer qu'une relation horizontale simple
+transportée est soit réalisable comme switch, soit réductrice, soit relève du collecteur
+composite \(C0\).
+
+\subsection{Relations horizontales simples}
+
+On travaille au niveau local
+\[
+q=|Y|
+\]
+dans une partition somme nulle
+\[
+Z=Y\sqcup\overline Y,
+\qquad
+\sigma(Y)=\sigma(\overline Y)=0.
+\]
+
+Une relation horizontale simple est une relation signée
+\[
+\sigma(U^+)=\sigma(U^-),
+\]
+avec
+\[
+|U^+|=|U^-|.
+\]
+
+On suppose en outre que le registre est simple :
+\[
+\chi=0,
+\qquad
+\Delta=0.
+\]
+Ainsi aucun label n'apparaît des deux côtés, et aucun label n'apparaît plusieurs fois du même
+côté.
+
+\subsection{Relation transportée}
+
+La relation
+\[
+U^+\leftrightarrow U^-
+\]
+est dite \emph{transportée} si son ascendance fournit une lecture commune comme chaînes
+intervallaires marquées. Autrement dit, on peut écrire
+\[
+U^+=I^+_1\sqcup\cdots\sqcup I^+_r,
+\]
+\[
+U^-=I^-_1\sqcup\cdots\sqcup I^-_s,
+\]
+dans une même structure d'ascendance, de sorte que les notions suivantes soient bien définies :
+\[
+\text{frontières},\qquad
+\text{croisement},\qquad
+\text{lamination},\qquad
+\text{feuille}.
+\]
+
+Si une telle lecture commune n'existe pas, on n'est pas dans le cadre du présent lemme. Le cas
+est alors un échec de transport et relève de \(H0\text{-B}^{+}\) ou de \(C0\), selon que l'échec
+est porté par une chirurgie atomique ou par une enveloppe composite.
+
+\subsection{Convention anti-retour vers le même appel simple}
+
+Lorsqu'une compensation laminaire multiple quitte le cadre de \(U0_{\rm simple}\), on la transmet à \(C0\) comme certificat composite marqué par la provenance \(\rho\) de la définition~\ref{def:marque-provenance-simple}. Ce marquage n'ajoute pas une hypothèse externe : il fait partie de la description visible complète.
+
+Le retour formel
+\[
+U0_{\rm simple}(\mathcal U)
+\longrightarrow
+C0(\mathcal C_{\mathcal U})
+\longrightarrow
+U0_{\rm simple}(\mathcal U)
+\]
+est donc traité par le lemme~\ref{lem:absence-boucle-u0-c0}. S'il revient exactement au même support actif, aux mêmes composantes, aux mêmes frontières et au même niveau local, il est redondant. Sinon, le retour est certifié : support actif plus petit, nombre de composantes plus faible, baisse de \(\kappa_{\rm cr}\), ou neutralité détectable.
+
+\subsection{Énoncé}
+
+\begin{lemma}[relation horizontale simple transportée]
+\label{lem:U0simple}
+Soit
+\[
+\sigma(U^+)=\sigma(U^-),
+\qquad
+|U^+|=|U^-|,
+\qquad
+\chi=\Delta=0
+\]
+une relation horizontale simple transportée.
+
+Alors cette relation n'est pas terminale. Plus précisément, l'une des sorties suivantes se
+produit :
+\begin{enumerate}
+    \item un switch réel ;
+    \item un switch horizontal plus local ;
+    \item une promotion relative ;
+    \item un capuchon déficitaire ;
+    \item une relation de complexité plus faible ;
+    \item un certificat composite relevant de \(C0\), avec descente du potentiel composite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On distingue trois cas : les frontières sont compatibles, deux composantes se croisent, ou la
+famille des composantes est laminaire.
+
+\subsubsection*{Cas I : frontières compatibles}
+
+Supposons que les frontières de \(U^+\) et \(U^-\) soient compatibles pour une chirurgie réelle.
+On tente le remplacement
+\[
+U^-\rightsquigarrow U^+.
+\]
+
+\paragraph{I.a. La chirurgie réussit.}
+
+Si le remplacement produit des cycles simples, alors on obtient un switch horizontal réel.
+
+Dans les applications au corridor primitif, ce switch fournit une configuration de comparaison
+dans laquelle le corridor est remplacé par une transition horizontale certifiée. Le potentiel
+du corridor diminue, par exemple
+\[
+(L,A,\mathcal S,\kappa)\downarrow.
+\]
+Ainsi ce cas n'est pas terminal.
+
+\paragraph{I.b. La chirurgie échoue.}
+
+Si le chemin recombiné n'est pas simple, il existe deux sommets partiels égaux :
+\[
+Q_s=Q_t,
+\qquad
+s<t.
+\]
+Le segment intermédiaire
+\[
+B_0=(q_{s+1},\dots,q_t)
+\]
+est somme nulle.
+
+On équilibre
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2.
+\end{cases}
+\]
+
+On classe alors au niveau local \(q=|Y|\) :
+\[
+|Y_0|=q
+\quad\Longrightarrow\quad
+\text{switch horizontal plus local},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\quad\Longrightarrow\quad
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\quad\Longrightarrow\quad
+\text{capuchon déficitaire}.
+\]
+
+Donc l'échec d'une chirurgie compatible est toujours réducteur.
+
+\subsubsection*{Cas II : composantes croisées}
+
+Supposons qu'une composante de \(U^+\) croise une composante de \(U^-\) dans l'ambiant
+transporté.
+
+Comme les deux composantes appartiennent à des côtés opposés de la relation signée, elles ont
+des signes opposés. L'uncrossing principal est donc
+\[
+I-J
+\leadsto
+(I\setminus J)-(J\setminus I).
+\]
+
+Tant que cet uncrossing reste dans le régime simple, la zone commune disparaît du registre signé.
+Ainsi
+\[
+|\operatorname{supp}_{\rm act}'|
+<
+|\operatorname{supp}_{\rm act}|.
+\]
+Donc la relation obtenue est strictement plus simple.
+
+Si l'uncrossing révèle une structure qui n'est plus une relation simple --- par exemple une
+enveloppe multicellulaire, une dépendance de frontières, ou une structure composite --- alors
+le cas sort du présent lemme et relève de \(C0\), avec
+\[
+\Xi'<\Xi.
+\]
+
+Ainsi un croisement entre \(U^+\) et \(U^-\) n'est jamais terminal.
+
+\subsubsection*{Cas III : famille laminaire}
+
+On peut donc supposer que les composantes de
+\[
+U^+\cup U^-
+\]
+forment une famille laminaire.
+
+Choisissons une feuille \(F\), c'est-à-dire une composante ne contenant aucune autre composante
+non triviale de la famille.
+
+La contribution de \(F\) est compensée par le côté opposé.
+
+\paragraph{III.a. Compensation par une composante entière unique.}
+
+Supposons qu'il existe une composante opposée entière \(G\) telle que
+\[
+\sigma(F)=\sigma(G).
+\]
+
+On obtient alors un certificat élémentaire. On forme le bloc somme nulle canonique \(B_0\), puis on
+équilibre
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2.
+\end{cases}
+\]
+
+On classe au niveau local \(q=|Y|\) :
+\[
+|Y_0|=q
+\quad\Longrightarrow\quad
+\text{switch horizontal plus local},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\quad\Longrightarrow\quad
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\quad\Longrightarrow\quad
+\text{capuchon déficitaire}.
+\]
+
+Donc la compensation par une composante entière unique est réductrice.
+
+\paragraph{III.b. Compensation par morceaux ou par plusieurs composantes.}
+
+Supposons que \(F\) ne soit pas compensée par une composante opposée entière unique. Alors la
+compensation de \(F\) utilise soit plusieurs composantes opposées, soit des sous-morceaux de
+composantes opposées.
+
+On choisit une compensation minimale
+\[
+\sigma(F)=\sum_{r=1}^{s}\sigma(G_r),
+\qquad
+s\ge2,
+\]
+où les \(G_r\) désignent les composantes ou sous-morceaux nécessaires.
+
+Si une sous-famille propre, ou un sous-morceau propre, compense déjà une partie de \(F\), alors
+on obtient une relation de support plus petit, donc une descente de complexité.
+
+Sinon, on obtient un certificat composite cellulaire minimal :
+\[
+\{F,G_1,\dots,G_s\}.
+\]
+
+Ce cas relève exactement du lemme \(C0\).
+
+Si ce composite est proprement contenu dans la relation initiale, l'appel à \(C0\) se fait avec
+\[
+\Xi'<\Xi.
+\]
+Si la compensation multiple minimale est toute la relation initiale, alors le présent lemme
+s'arrête ici et transfère entièrement le cas à \(C0\), avec le marquage anti-retour ci-dessus. Ce n'est pas un appel circulaire à
+\(U0_{\rm simple}\), mais un changement de catégorie : on quitte le régime d'une relation
+horizontale simple indivise et l'on entre dans celui des certificats composites cellulaires. Dans \(C0\), un retour vers \(U0_{\rm simple}\) ne sera licite que si un sous-support propre, une sous-famille propre, ou une descente explicite de \(\Xi\) a été produit entre-temps.
+
+\subsubsection*{Conclusion}
+
+Dans tous les cas, la relation horizontale simple transportée produit un switch réel, un switch
+plus local, une promotion relative, un capuchon déficitaire, une relation plus simple, ou un
+certificat composite relevant de \(C0\).
+
+Le lemme est démontré.
+\end{proof}
+\section[Le lemme C0 : certificats composites cellulaires]{Le lemme \(C0\) : certificats composites cellulaires}
+
+Cette section traite les enveloppes non atomiques et les compensations multiples. Elle constitue
+le collecteur des cas qui ne relèvent ni d'une chirurgie atomique, ni d'une relation horizontale
+simple.
+
+Le principe central est une induction sur un potentiel composite
+\[
+\Xi.
+\]
+Tout renvoi récursif à \(C0\) doit faire décroître strictement ce potentiel.
+
+\subsection{Certificats composites cellulaires}
+
+Un \emph{certificat composite cellulaire} est une famille finie de cellules
+\[
+\mathcal C=\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A},
+\]
+où chaque \(P^-_\alpha\) et \(P^+_\alpha\) est une chaîne intervallaire marquée.
+
+On définit l'écart de la cellule \(\alpha\) par
+\[
+\eta_\alpha
+=
+\sigma(P^-_\alpha)-\sigma(P^+_\alpha).
+\]
+
+Le certificat composite est dit \emph{équilibré} si
+\[
+\sum_{\alpha\in A}\eta_\alpha=0.
+\]
+
+Le support actif de \(\mathcal C\) est
+\[
+\operatorname{supp}_{\rm act}(\mathcal C)
+=
+\{z\in Z:\ z\text{ appartient à une cellule active de }\mathcal C\}.
+\]
+
+On rappelle que
+\[
+\operatorname{supp}_{\rm act}(\mathcal C)\neq \operatorname{supp}(Z)
+\]
+en général : les labels restent dans \(Z\), mais seuls certains labels participent encore à
+l'obstruction active.
+
+\subsection{Potentiel composite}
+
+On définit
+\[
+\Xi(\mathcal C)
+=
+\left(
+|A|,
+|\operatorname{supp}_{\rm act}(\mathcal C)|,
+c(\mathcal C),
+\kappa_{\rm cr}(\mathcal C),
+h(\mathcal C),
+\kappa_{\rm rest}(\mathcal C)
+\right),
+\]
+ordonné lexicographiquement.
+
+Ici :
+\begin{itemize}
+    \item \(|A|\) est le nombre de cellules ;
+    \item \(|\operatorname{supp}_{\rm act}(\mathcal C)|\) est la taille du support actif ;
+    \item \(c(\mathcal C)\) est le nombre total de composantes intervallaires ;
+    \item \(\kappa_{\rm cr}(\mathcal C)\) est le nombre de paires non ordonnées de composantes croisées ;
+    \item \(h(\mathcal C)\) est la profondeur laminaire ;
+    \item \(\kappa_{\rm rest}(\mathcal C)\) regroupe les complexités secondaires.
+\end{itemize}
+
+La position de \(\kappa_{\rm cr}\) avant \(h\) est essentielle : l'uncrossing de deux composantes
+de même signe peut produire une famille laminaire imbriquée et donc modifier \(h\), mais il diminue
+strictement \(\kappa_{\rm cr}\).
+
+\subsection{Sous-lemme \texorpdfstring{\(C0.1\)}{C0.1} : sous-composite propre}
+
+\begin{lemma}[extraction d'un sous-composite propre]
+\label{lem:C01}
+Soit \(\mathcal C=\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A}\) un certificat composite équilibré.
+Supposons qu'il existe une sous-famille non vide propre
+\[
+\varnothing\neq A'\subsetneq A
+\]
+telle que
+\[
+\sum_{\alpha\in A'}\eta_\alpha=0.
+\]
+Alors l'une des deux conclusions suivantes se produit :
+\begin{enumerate}
+    \item la sous-famille \(A'\) définit un sous-composite géométriquement admissible
+    \(\mathcal C'\), avec ses propres frontières internes, et
+    \[
+    \Xi(\mathcal C')<\Xi(\mathcal C);
+    \]
+    \item ou bien l'échec d'admissibilité de cette sous-famille produit une sortie locale
+    classée, ou renvoie à \(H0\text{-B}^{+}\), \(R\), ou \(C0\) avec descente stricte du
+    potentiel.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Posons
+\[
+\mathcal C'=\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A'}.
+\]
+Comme
+\[
+\sum_{\alpha\in A'}\eta_\alpha=0,
+\]
+la sous-famille est additivement équilibrée.
+
+Si \(\mathcal C'\) est géométriquement admissible comme sous-configuration, avec ses propres
+frontières internes, alors elle est un vrai sous-composite. Comme
+\[
+|A'|<|A|,
+\]
+on obtient immédiatement
+\[
+\Xi(\mathcal C')<\Xi(\mathcal C).
+\]
+Toute sortie obtenue pour \(\mathcal C'\) se prolonge dans \(\mathcal C\), les cellules de
+\[
+\mathcal C\setminus\mathcal C'
+\]
+restant spectatrices.
+
+Si \(\mathcal C'\) n'est pas géométriquement admissible, l'échec d'admissibilité est local :
+il s'agit d'un croisement, d'une frontière affectée, d'une trace d'arête non séparable ou d'une
+enveloppe non atomique. Ces cas relèvent respectivement de \(C0.2\), de \(H0\text{-B}^{+}\),
+de \(R\), ou de \(C0\) avec un potentiel strictement plus petit.
+
+Dans tous les cas, une sous-famille propre équilibrée ne peut pas être terminale.
+\end{proof}
+
+\subsection{Sous-lemme \texorpdfstring{\(C0.2\)}{C0.2} : uncrossing cellulaire}
+
+\begin{lemma}[uncrossing cellulaire]
+\label{lem:C02}
+Soient deux composantes cellulaires croisées dans un même cycle orienté. Après coupure temporaire
+du cycle, on les écrit
+\[
+I=[a,b),
+\qquad
+J=[c,d),
+\qquad
+a<c<b<d.
+\]
+Alors l'une des conclusions suivantes se produit :
+\begin{enumerate}
+    \item si \(I\) et \(J\) ont des signes opposés, l'uncrossing diminue strictement le support actif ;
+    \item si \(I\) et \(J\) ont le même signe, l'uncrossing diminue strictement
+    \(\kappa_{\rm cr}\);
+    \item si l'uncrossing n'est pas géométriquement admissible, on obtient une sortie classée
+    ou un renvoi à \(H0\text{-B}^{+}\), \(R\), ou \(C0\) avec descente stricte du potentiel.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On utilise des intervalles semi-ouverts. Posons
+\[
+A_1=[a,c),
+\qquad
+A_2=[c,b),
+\qquad
+A_3=[b,d),
+\qquad
+A_4=[d,a).
+\]
+Alors
+\[
+I=A_1\sqcup A_2,
+\qquad
+J=A_2\sqcup A_3.
+\]
+
+Si l'un des intervalles obtenus dans les recombinaisons ci-dessous est vide, on le supprime.
+Cette suppression diminue le nombre de composantes ou le support actif. Les coïncidences de
+frontières sont réglées par la convention semi-ouverte.
+
+\paragraph{Signes opposés.}
+Supposons par exemple que \(I\) soit positif et \(J\) négatif. Alors
+\[
+\mathbf 1_I-\mathbf 1_J
+=
+\mathbf 1_{I\setminus J}-\mathbf 1_{J\setminus I}.
+\]
+Comme
+\[
+I\setminus J=[a,c),
+\qquad
+J\setminus I=[b,d),
+\]
+la zone commune
+\[
+I\cap J=[c,b)
+\]
+disparaît du registre signé. Donc
+\[
+|\operatorname{supp}_{\rm act}'|<|\operatorname{supp}_{\rm act}|,
+\]
+et ainsi
+\[
+\Xi'<\Xi.
+\]
+
+\paragraph{Signes égaux.}
+Supposons maintenant que \(I\) et \(J\) aient le même signe. On utilise l'identité
+\[
+\mathbf 1_I+\mathbf 1_J
+=
+\mathbf 1_{I\cup J}+\mathbf 1_{I\cap J}.
+\]
+Ici
+\[
+I\cup J=[a,d),
+\qquad
+I\cap J=[c,b).
+\]
+La nouvelle paire est une famille laminaire signée imbriquée, car
+\[
+[c,b)\subset [a,d).
+\]
+Ce n'est pas une chaîne disjointe ordinaire ; c'est précisément pourquoi \(\kappa_{\rm cr}\)
+est placé avant \(h\) dans le potentiel \(\Xi\). Si \(I\cup J\) ou \(I\cap J\) coïncide avec
+une composante déjà présente, on fusionne les occurrences de même signe ou l'on traite la
+multiplicité comme une complexité secondaire. Dans tous les cas, aucun croisement supplémentaire
+n'est créé ; soit \(c\) diminue, soit \(\kappa_{\rm rest}\) diminue, soit la table ci-dessous
+s'applique sans changement.
+
+Il faut montrer que le nombre de croisements diminue. Posons
+\[
+U=I\cup J=[a,d),
+\qquad
+V=I\cap J=[c,b).
+\]
+Pour toute troisième composante \(K\), on compare les croisements de \(K\) avec \(I,J\) et avec
+\(U,V\). Les deux frontières de \(K\) tombent dans deux des quatre zones
+\[
+A_1,\quad A_2,\quad A_3,\quad A_4.
+\]
+Les cas où elles tombent dans la même zone donnent \(0\le0\). Les cas non triviaux sont :
+\[
+\begin{array}{c|c|c|c|c|c}
+\text{zones des frontières de }K
+&
+\operatorname{cr}(K,I)
+&
+\operatorname{cr}(K,J)
+&
+\operatorname{cr}(K,U)
+&
+\operatorname{cr}(K,V)
+&
+\text{comparaison}
+\\
+\hline
+(A_1,A_2)&0&1&0&1&1\le1\\
+(A_1,A_3)&1&1&0&0&0\le2\\
+(A_1,A_4)&1&0&1&0&1\le1\\
+(A_2,A_3)&1&0&0&1&1\le1\\
+(A_2,A_4)&1&1&1&1&2\le2\\
+(A_3,A_4)&0&1&1&0&1\le1
+\end{array}
+\]
+Donc, pour toute composante \(K\),
+\[
+\operatorname{cr}(K,U)+\operatorname{cr}(K,V)
+\le
+\operatorname{cr}(K,I)+\operatorname{cr}(K,J).
+\]
+Or
+\[
+\operatorname{cr}(I,J)=1,
+\qquad
+\operatorname{cr}(U,V)=0,
+\]
+puisque \(V\subset U\). Le croisement initial entre \(I\) et \(J\) disparaît, et aucun excès de
+croisements avec les autres composantes n'est créé. Ainsi
+\[
+\kappa_{\rm cr}'<\kappa_{\rm cr}.
+\]
+
+Les cas limites sont absorbés comme suit. Si l'un des morceaux \(A_1,A_2,A_3,A_4\) est vide, la convention semi-ouverte supprime la composante vide ; alors \(c\) ou \(|\operatorname{supp}_{\rm act}|\) diminue avant même la comparaison de \(\kappa_{\rm cr}\). Si \(U\) ou \(V\) coïncide avec une composante déjà présente de même signe, on fusionne les occurrences ; cette fusion diminue \(c\) ou \(\kappa_{\rm rest}\). Si une occurrence opposée est révélée par la fusion, on bascule dans le cas de signes opposés et le support actif diminue. Aucun de ces cas ne peut augmenter une coordonnée antérieure à celle qui décroît.
+
+Comme \(\kappa_{\rm cr}\) précède \(h\) dans \(\Xi\), on obtient
+\[
+\Xi'<\Xi.
+\]
+
+\paragraph{Échec géométrique.}
+Les identités précédentes sont algébriques. Si le recollement géométrique est défini mais produit
+un cycle non simple, alors le chemin recombiné possède un premier retour. Ce premier retour donne
+un bloc somme nulle \(B_0\). Après équilibrage
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2,
+\end{cases}
+\]
+on obtient, selon la taille de \(Y_0\), un switch horizontal, une promotion relative ou un
+capuchon déficitaire.
+
+Si le recollement n'est pas admissible, l'échec est une obstruction de transport ou une enveloppe
+composite. Il relève alors de \(H0\text{-B}^{+}\), de \(R\), ou de \(C0\) avec descente stricte
+du potentiel. Dans le cas \(C0\), l'enveloppe composite obtenue est portée par un sous-support
+propre ou diminue une coordonnée de \(\Xi\); l'appel vérifie donc \(\Xi'<\Xi\).
+
+Dans tous les cas, deux composantes croisées ne peuvent pas subsister dans un composite terminal
+minimal.
+\end{proof}
+
+
+\subsection{Sous-lemme \texorpdfstring{\(C0.3\)}{C0.3} : chirurgie globale réussie}
+
+\begin{lemma}[chirurgie globale réussie et renormalisation]
+\label{lem:C03}
+Soit
+\[
+M_N\leftrightarrow M_P
+\]
+un macro-switch horizontal laminaire, c'est-à-dire
+\[
+\sigma(M_N)=\sigma(M_P),
+\qquad
+|M_N|=|M_P|.
+\]
+Supposons que ce macro-switch possède une enveloppe globale admissible, et que la chirurgie
+globale
+\[
+M_N\rightsquigarrow M_P
+\]
+réussisse, c'est-à-dire qu'elle produise un couple de cycles simples. Alors cette chirurgie
+globale n'est pas terminale : elle produit une sortie classée, une redondance visible, ou une configuration de comparaison de potentiel strictement plus petit.
+\end{lemma}
+
+\begin{proof}
+Soit \(\mathcal K\) la configuration composite initiale. La chirurgie globale réussie donne une configuration de comparaison brute
+\[
+\mathcal K\longrightarrow \mathcal K'.
+\]
+On applique ensuite une normalisation accessible au sens de la définition~\ref{def:pas-normalisation-certifie} et l'on note \(\mathcal K''\) un représentant normalisé minimal pour l'ordre induit par
+\[
+\Xi^+=\left(\Xi,\mathcal S,g,d_{\rm cert},\iota\right).
+\]
+La trichotomie de normalisation, lemme~\ref{lem:trichotomie-normalisation}, réduit l'analyse à trois familles de cas.
+
+\smallskip
+\noindent\emph{1. Descente avant ou pendant la normalisation.}
+Si les cellules qui portaient le macro-switch disparaissent du support actif, alors
+\[
+|\operatorname{supp}_{\rm act}(\mathcal K'')|<|\operatorname{supp}_{\rm act}(\mathcal K)|.
+\]
+Si elles ne disparaissent pas mais sont contractées ou fusionnées, alors l'une des coordonnées
+\[
+c,\qquad h,\qquad \kappa_{\rm rest}
+\]
+diminue strictement, les coordonnées précédentes restant inchangées. Dans les deux cas,
+\[
+\Xi(\mathcal K'')<\Xi(\mathcal K).
+\]
+Si \(\Xi\) est inchangé mais que \(\mathcal S\) diminue, on obtient une réduction spectrale. Si un germe actif est détruit, le premier tel événement relève de \(H0\text{-B}^{+}\). Si \(d_{\rm cert}\) diminue, la configuration normalisée est strictement plus proche de la configuration naturelle dans l'ordre certifié ; elle n'est donc pas terminale.
+
+\smallskip
+\noindent\emph{2. Déclencheur visible.}
+Si la normalisation révèle une arête supprimée puis restaurée, on applique \(R\). Si elle révèle un germe actif détruit, on applique \(H0\text{-B}^{+}\). Si elle révèle une enveloppe non atomique propre, on applique \(C0\) sur le plus petit sous-support visible qui porte cette enveloppe ; celui-ci est propre, ou bien une coordonnée de \(\Xi\) diminue. Si elle révèle un premier retour non simple ou une relation de frontière, le bloc somme nulle associé est équilibré en
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2,
+\end{cases}
+\]
+puis classé comme switch horizontal, promotion relative ou capuchon déficitaire. Tous ces cas donnent une sortie classée ou une descente certifiée.
+
+\smallskip
+\noindent\emph{3. Neutralité.}
+Il reste le cas où aucune coordonnée de \(\Xi^+\) ne descend et où aucun déclencheur visible n'a été exposé. S'il existe malgré tout un changement de classe visible,
+\[
+[\mathcal K'']_{\rm vis}\neq[\mathcal K]_{\rm vis},
+\]
+alors on est dans la neutralité détectable de la définition~\ref{def:neutralite-detectable}. Le lemme~\ref{lem:neutralite-detectable} renvoie alors à \(R\), \(H0\text{-B}^{+}\), \(C0\), ou à une sortie classée.
+
+Supposons donc qu'il n'y ait aucune neutralité détectable. Comme \(\mathcal K''\) est minimal normalisé et que \(\Xi^+(\mathcal K'')=\Xi^+(\mathcal K)\), le lemme de neutralité parfaite~\ref{lem:neutralite-parfaite} donne
+\[
+[\mathcal K'']_{\rm vis}=[\mathcal K]_{\rm vis}.
+\]
+Par complétude visible renforcée, proposition~\ref{prop:completude-visible-renforcee}, la chirurgie globale n'a créé ni nouveau support actif, ni nouvelle frontière, ni nouvelle relation locale, ni nouvelle obstruction. Elle ne subsiste donc que comme présentation alternative du même objet visible. Le corollaire~\ref{cor:neutralite-parfaite-redondance} contracte alors le segment de normalisation ; s'il était non trivial, il contredirait la minimalité temporelle de l'obstruction. Ainsi la neutralité parfaite n'est pas une branche terminale : c'est une redondance supprimable.
+
+Dans tous les cas, la chirurgie globale réussie produit une sortie classée, une descente stricte, ou une redondance visible. Elle n'est donc pas terminale.
+\end{proof}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c}
+\textbf{Branche de \(C0.3\)} & \textbf{Descente ou sortie} \\
+\hline
+support actif supprimé & \(|\operatorname{supp}_{\rm act}'|<|\operatorname{supp}_{\rm act}|\) \\
+support contracté & \(c'<c\), ou \(h'<h\), ou \(\kappa'_{\rm rest}<\kappa_{\rm rest}\) \\
+spectre plus petit & \(\mathcal S'<\mathcal S\) \\
+germe actif détruit & \(H0\text{-B}^{+}\) \\
+enveloppe non atomique propre & \(C0\) avec \(\Xi'<\Xi\) \\
+premier retour / frontière & sortie classée après équilibrage \\
+neutralité détectable & \(R\), \(H0\text{-B}^{+}\), \(C0\), ou sortie classée \\
+neutralité parfaite & contraction de trajectoire ; redondance supprimable
+\end{tabular}
+\end{center}
+
+\subsection{Énoncé du lemme \texorpdfstring{\(C0\)}{C0}}
+
+\begin{lemma}[certificats composites cellulaires]
+\label{lem:C0}
+Soit
+\[
+\mathcal C=\{(P^-_\alpha,P^+_\alpha)\}_{\alpha\in A}
+\]
+un certificat composite cellulaire équilibré :
+\[
+\sum_{\alpha\in A}
+\bigl(\sigma(P^-_\alpha)-\sigma(P^+_\alpha)\bigr)=0.
+\]
+Alors \(\mathcal C\) n'est pas terminal. Plus précisément, il produit une sortie classée ou un
+certificat composite \(\mathcal C'\) tel que
+\[
+\Xi(\mathcal C')<\Xi(\mathcal C).
+\]
+\end{lemma}
+
+\begin{proof}
+On raisonne par induction sur
+\[
+\Xi(\mathcal C)
+=
+\left(
+|A|,
+|\operatorname{supp}_{\rm act}(\mathcal C)|,
+c(\mathcal C),
+\kappa_{\rm cr}(\mathcal C),
+h(\mathcal C),
+\kappa_{\rm rest}(\mathcal C)
+\right).
+\]
+
+\subsubsection*{1. Sous-famille propre équilibrée}
+
+S'il existe une sous-famille propre non vide
+\[
+A'\subsetneq A
+\]
+telle que
+\[
+\sum_{\alpha\in A'}
+\bigl(\sigma(P^-_\alpha)-\sigma(P^+_\alpha)\bigr)=0,
+\]
+on applique le lemme~\ref{lem:C01}. On obtient un sous-composite propre de potentiel plus petit,
+ou une obstruction d'admissibilité déjà classée.
+
+On peut donc supposer qu'aucune sous-famille propre n'est équilibrée.
+
+\subsubsection*{2. Composantes croisées}
+
+Si deux composantes cellulaires se croisent, on applique le lemme~\ref{lem:C02}. On obtient soit
+une sortie classée, soit un composite de potentiel strictement plus petit.
+
+On peut donc supposer que toutes les composantes sont laminaires.
+
+\subsubsection*{3. Famille laminaire}
+
+Choisissons une feuille \(F\), c'est-à-dire une composante ne contenant aucune autre composante
+non triviale de la famille.
+
+Si \(F\) est compensée par une composante opposée entière \(G\), alors
+\[
+\sigma(F)=\sigma(G).
+\]
+On forme le bloc somme nulle canonique associé et l'on classe, après équilibrage, comme switch
+horizontal, promotion relative ou capuchon déficitaire.
+
+Supposons donc que \(F\) soit compensée par plusieurs composantes ou par des sous-morceaux.
+On choisit une compensation minimale
+\[
+\sigma(F)=\sum_{r=1}^{s}\sigma(G_r),
+\qquad
+s\ge2.
+\]
+
+Si une sous-famille propre ou un sous-morceau propre donne déjà une compensation, on obtient un
+sous-composite propre et l'on descend par le lemme~\ref{lem:C01}. Sinon, on obtient un macro-atome
+laminaire global.
+
+\subsubsection*{4. Macro-atome laminaire}
+
+On compresse les composantes minimales en macro-composantes
+\[
+M_1,\dots,M_s
+\]
+portant des signes \(\varepsilon_i\in\{-1,+1\}\). On obtient une relation minimale
+\[
+\sum_i \varepsilon_i\sigma(M_i)=0.
+\]
+
+On pose
+\[
+M_P=\bigsqcup_{\varepsilon_i=+1}M_i,
+\qquad
+M_N=\bigsqcup_{\varepsilon_i=-1}M_i.
+\]
+Alors
+\[
+\sigma(M_P)=\sigma(M_N).
+\]
+
+Si le remplacement
+\[
+M_N\rightsquigarrow M_P
+\]
+n'est pas horizontal, on forme le bloc candidat, on l'équilibre et on obtient une sortie classée :
+switch horizontal, promotion relative ou capuchon déficitaire.
+
+Il reste le cas horizontal :
+\[
+|M_N|=|M_P|.
+\]
+
+\subsubsection*{5. Macro-switch horizontal}
+
+On a un macro-switch horizontal laminaire
+\[
+M_N\leftrightarrow M_P.
+\]
+
+S'il est transportable comme relation horizontale simple, on applique \(U0_{\rm simple}\), sauf dans le cas marqué où ce serait exactement le retour vers la relation simple entière qui vient d'être transférée à \(C0\). Dans ce cas marqué, on poursuit l'analyse dans \(C0\) par enveloppe globale admissible ou par sous-support minimal non admissible. Hors de ce cas interdit, \(U0_{\rm simple}\) donne
+une sortie classée ou un composite plus petit.
+
+S'il n'est pas transportable simplement mais possède une enveloppe globale admissible, on tente
+la chirurgie globale. Si elle échoue, le premier retour du chemin recombiné donne une sortie
+classée. Si elle réussit, on applique le lemme~\ref{lem:C03}.
+
+Enfin, si le macro-switch ne possède pas d'enveloppe globale admissible, on choisit un sous-support
+minimal non admissible. S'il est horizontal équilibré, il donne un macro-switch propre de potentiel
+plus petit. S'il est équilibré mais non horizontal, il est classé directement après équilibrage.
+S'il n'est pas équilibré, l'échec d'admissibilité produit une relation de frontière, une monodromie
+de germe, une trace d'arête non séparable ou une enveloppe composite propre ; on applique alors
+\(H0\text{-B}^{+}\), \(R\), \(U0_{\rm simple}\), ou \(C0\) avec descente stricte du potentiel.
+
+Dans tous les cas, on obtient une sortie classée ou une descente de \(\Xi\). Cela conclut
+l'induction.
+\end{proof}
+
+\section{Lemmes globaux dérivés}
+\label{sec:lemmes-globaux-derives}
+
+Cette section rend explicites les deux lemmes globaux utilisés dans le réassemblage :
+\[
+H\text{-simple-P}
+\qquad\text{et}\qquad
+H\text{-cycle}.
+\]
+Ils ne sont pas de nouvelles briques locales. Ils sont dérivés du package local :
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0.
+\]
+
+\subsection{Le lemme \texorpdfstring{\(H\)}{H}-simple-P}
+
+\begin{definition}[trajectoire de blocs et registre d'échange]
+Soit
+\[
+\mathfrak y_0\to\mathfrak y_1\to\cdots\to\mathfrak y_t
+\]
+une trajectoire dans le graphe d'états, avec
+\[
+\mathfrak y_i=(Y_i,\widetilde{\mathbf\Gamma}_i,\mathbf\Gamma_i).
+\]
+Pour chaque transition, on pose
+\[
+P_i=Y_{i+1}\setminus Y_i,
+\qquad
+N_i=Y_i\setminus Y_{i+1}.
+\]
+Ainsi
+\[
+Y_{i+1}=(Y_i\setminus N_i)\cup P_i.
+\]
+Comme chaque \(Y_i\) est de somme nulle, on a
+\[
+\sigma(P_i)=\sigma(N_i)
+\]
+pour chaque transition.
+\end{definition}
+
+\begin{definition}[excursion déficitaire stricte]
+Une trajectoire
+\[
+\mathfrak y_a\to\mathfrak y_{a+1}\to\cdots\to\mathfrak y_b
+\]
+est une excursion déficitaire stricte de niveau de base \(q\) si
+\[
+|Y_a|=|Y_b|=q,
+\]
+et
+\[
+|Y_k|<q
+\qquad(a<k<b).
+\]
+\end{definition}
+
+\begin{definition}[corridor primitif]
+Fixons une excursion déficitaire stricte et posons
+\[
+d_k=q-|Y_k|.
+\]
+Un intervalle \([a,b]\) est appelé corridor primitif si
+\[
+d_a=d_b=e,
+\]
+et
+\[
+d_k>e
+\qquad(a<k<b).
+\]
+On définit
+\[
+P^{(a,b]}=\bigsqcup_{i=a}^{b-1}P_i,
+\qquad
+N^{(a,b]}=\bigsqcup_{i=a}^{b-1}N_i.
+\]
+\end{definition}
+
+
+\subsection{Réduction du churn}
+
+\begin{definition}[churn d'une trajectoire]
+Soit
+\[
+\mathfrak y_0\to\mathfrak y_1\to\cdots\to\mathfrak y_t
+\]
+une trajectoire dans le graphe d'états. Avec les notations précédentes,
+\[
+P_i=Y_{i+1}\setminus Y_i,
+\qquad
+N_i=Y_i\setminus Y_{i+1}.
+\]
+Pour un label \(z\in Z\), on définit
+\[
+\mu_P(z)=\#\{i:\ z\in P_i\},
+\qquad
+\mu_N(z)=\#\{i:\ z\in N_i\}.
+\]
+Le \emph{churn} de la trajectoire est
+\[
+\chi(\mathfrak y_0,\dots,\mathfrak y_t)
+=
+\sum_{z\in Z}\min(\mu_P(z),\mu_N(z)).
+\]
+On dit que le registre est sans churn si
+\[
+\chi=0.
+\]
+\end{definition}
+
+\begin{lemma}[réduction du churn]
+\label{lem:reduction-churn}
+Considérons une trajectoire terminale choisie minimale pour le potentiel auxiliaire
+\[
+\Theta_{\chi}
+=
+\left(
+\chi,
+L,
+A,
+\mathcal S,
+\kappa
+\right),
+\]
+où \(L\) désigne la longueur temporelle de la trajectoire, \(A\) son aire déficitaire éventuelle,
+et où \(\mathcal S\) et \(\kappa\) sont les complexités secondaires déjà fixées.
+
+Sous les briques locales
+\[
+R,
+\qquad
+H0\text{-B}^{+},
+\qquad
+U0_{\rm simple},
+\qquad
+C0,
+\]
+une trajectoire terminale minimale satisfait nécessairement
+\[
+\chi=0.
+\]
+Plus précisément, si
+\[
+\chi>0,
+\]
+alors on obtient soit une sortie classée, soit une trajectoire de comparaison ayant les mêmes
+extrémités et un churn strictement plus petit.
+\end{lemma}
+
+\begin{proof}
+Supposons
+\[
+\chi>0.
+\]
+Alors il existe un label \(z\in Z\) tel que
+\[
+\mu_P(z)>0
+\qquad\text{et}\qquad
+\mu_N(z)>0.
+\]
+Autrement dit, \(z\) entre au moins une fois dans le bloc actif et en sort au moins une fois.
+
+On choisit une paire d'événements opposés de \(z\), minimale en distance temporelle. Après
+éventuelle rotation de la trajectoire, on peut supposer qu'il existe
+\[
+r<s
+\]
+tels que l'un des deux cas suivants se produise :
+\[
+z\in P_r,
+\qquad
+z\in N_s,
+\]
+ou bien symétriquement
+\[
+z\in N_r,
+\qquad
+z\in P_s,
+\]
+et que \(z\) ne change pas de côté strictement entre les temps \(r\) et \(s\).
+
+Traitons le premier cas ; le second est symétrique.
+Ainsi \(z\) entre au temps \(r\), reste dans le bloc actif pendant l'intervalle \((r,s]\), puis
+sort au temps \(s\). Comme l'état initial et l'état final de l'intervalle \([r,s]\) ont le même
+statut pour \(z\), on peut tenter de supprimer cette oscillation de \(z\), c'est-à-dire de relire
+la trajectoire en gardant \(z\) hors du bloc actif pendant tout l'intervalle \([r,s]\).
+
+Cette opération supprime une occurrence de \(z\) dans le registre positif et une occurrence de
+\(z\) dans le registre négatif :
+\[
+\mu_P'(z)=\mu_P(z)-1,
+\qquad
+\mu_N'(z)=\mu_N(z)-1.
+\]
+Donc la contribution de \(z\) au churn diminue de \(1\) :
+\[
+\min(\mu_P'(z),\mu_N'(z))
+=
+\min(\mu_P(z),\mu_N(z))-1.
+\]
+
+Si la suppression de cette oscillation est géométriquement admissible et ne modifie aucune
+autre cellule dépendante, alors les autres labels ne créent pas de nouvelle occurrence opposée.
+On obtient donc une trajectoire de comparaison avec
+\[
+\chi'<\chi.
+\]
+Cela contredit la minimalité de la trajectoire terminale pour \(\Theta_\chi\).
+
+Il reste à traiter les cas où cette suppression n'est pas admissible.
+
+\smallskip
+\noindent\emph{Cas 1 : une chirurgie intermédiaire affecte le germe de \(z\).}
+
+Alors un germe incident à \(z\) est détruit au cours de l'intervalle. On applique
+\[
+H0\text{-B}^{+}.
+\]
+On obtient une sortie classée :
+\[
+\text{switch horizontal},
+\qquad
+\text{promotion relative},
+\qquad
+\text{capuchon déficitaire},
+\qquad
+\text{relation plus simple}.
+\]
+
+\smallskip
+\noindent\emph{Cas 2 : les cellules extrêmes ne sont pas localement composables.}
+
+L'incompatibilité des frontières produit une relation de frontière du type
+\[
+\sigma(rA)=\sigma(r'B)
+\]
+ou
+\[
+\sigma(A\ell)=\sigma(B\ell').
+\]
+Après équilibrage du bloc somme nulle canonique associé, on obtient une sortie classée :
+\[
+|Y_0|=q
+\Rightarrow
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\Rightarrow
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\Rightarrow
+\text{capuchon déficitaire}.
+\]
+Si l'incompatibilité dépend de plusieurs cellules, alors elle relève du collecteur composite
+\[
+C0,
+\]
+avec un potentiel strictement plus petit, ou bien elle est classée directement si elle n'est pas
+horizontale équilibrée.
+
+\smallskip
+\noindent\emph{Cas 3 : la trajectoire recombinée n'est pas simple.}
+
+Alors le chemin recombiné possède un premier retour :
+\[
+Q_s=Q_t,
+\qquad
+s<t.
+\]
+Le segment intermédiaire donne un bloc somme nulle
+\[
+B_0=(q_{s+1},\dots,q_t).
+\]
+On équilibre :
+\[
+Y_0=
+\begin{cases}
+B_0,& |B_0|\le |Z|/2,\\
+Z\setminus B_0,& |B_0|>|Z|/2.
+\end{cases}
+\]
+Puis on classe au niveau local \(q=|Y|\) :
+\[
+|Y_0|=q
+\Rightarrow
+\text{switch horizontal},
+\]
+\[
+q<|Y_0|\le |Z|/2
+\Rightarrow
+\text{promotion relative},
+\]
+\[
+|Y_0|<q
+\Rightarrow
+\text{capuchon déficitaire}.
+\]
+
+\smallskip
+\noindent\emph{Cas 4 : la suppression de l'oscillation révèle une enveloppe non atomique.}
+
+Alors le cas ne relève plus d'une réduction atomique du registre. Il devient un certificat
+composite cellulaire. On applique
+\[
+C0
+\]
+avec
+\[
+\Xi'<\Xi,
+\]
+ou bien le certificat obtenu n'est pas horizontal équilibré et il est classé directement.
+
+Dans tous les cas, l'hypothèse \(\chi>0\) donne soit une sortie classée, soit une trajectoire de
+comparaison avec
+\[
+\chi'<\chi.
+\]
+Cela contredit la minimalité terminale pour \(\Theta_\chi\). Donc une trajectoire terminale
+minimale satisfait nécessairement
+\[
+\chi=0.
+\]
+\end{proof}
+
+\begin{lemma}[bascule sans churn]
+\label{lem:bascule-sans-churn}
+Supposons que le registre d'une trajectoire satisfasse
+\[
+\chi=0.
+\]
+Alors, pour tout corridor \([a,b]\),
+\[
+P^{(a,b]}=Y_b\setminus Y_a,
+\qquad
+N^{(a,b]}=Y_a\setminus Y_b.
+\]
+Si de plus
+\[
+|Y_a|=|Y_b|,
+\]
+alors
+\[
+|P^{(a,b]}|=|N^{(a,b]}|.
+\]
+Et comme
+\[
+\sigma(Y_a)=\sigma(Y_b)=0,
+\]
+on a
+\[
+\sigma(P^{(a,b]})=\sigma(N^{(a,b]}).
+\]
+Donc
+\[
+N^{(a,b]}\leftrightarrow P^{(a,b]}
+\]
+est une relation horizontale simple.
+\end{lemma}
+
+\begin{proof}
+Pour \(z\in Z\), posons
+\[
+\varepsilon_i(z)=\mathbf 1_{Y_i}(z).
+\]
+Alors \(z\in P_i\) signifie
+\[
+\varepsilon_i(z)=0,
+\qquad
+\varepsilon_{i+1}(z)=1,
+\]
+et \(z\in N_i\) signifie
+\[
+\varepsilon_i(z)=1,
+\qquad
+\varepsilon_{i+1}(z)=0.
+\]
+Si \(\chi=0\), aucun label ne peut apparaître des deux côtés du registre. Donc un label ne peut changer de côté qu'une seule fois. Cela donne
+\[
+P^{(a,b]}=Y_b\setminus Y_a,
+\qquad
+N^{(a,b]}=Y_a\setminus Y_b.
+\]
+Si \(|Y_a|=|Y_b|\), alors les deux différences ont même cardinal. Enfin,
+\[
+\sigma(Y_b)-\sigma(Y_a)
+=
+\sigma(P^{(a,b]})-\sigma(N^{(a,b]}).
+\]
+Comme les deux blocs sont de somme nulle, on obtient
+\[
+\sigma(P^{(a,b]})=\sigma(N^{(a,b]}).
+\]
+\end{proof}
+
+\begin{lemma}[\(H\)-simple-P]
+\label{lem:H-simple-P-full}
+Sous les lemmes
+\[
+U0_{\rm simple},\qquad C0,\qquad H0\text{-B}^{+},
+\]
+aucune excursion déficitaire stricte terminale n'existe.
+\end{lemma}
+
+\begin{proof}
+Supposons, par contradiction, qu'il existe une excursion déficitaire stricte terminale. On choisit, parmi toutes les excursions terminales, un corridor primitif \([a,b]\) minimal pour le potentiel local
+\[
+\Theta_{\rm cor}
+=
+\left(
+ b-a,
+ \sum_{a<k<b}(d_k-d_a),
+ \mathcal S,
+ \kappa
+\right).
+\]
+Par le lemme~\ref{lem:reduction-churn}, appliqué à une excursion terminale minimale pour le potentiel auxiliaire \(\Theta_\chi\), on peut supposer
+\[
+\chi=0.
+\]
+Le lemme~\ref{lem:bascule-sans-churn} donne alors une relation horizontale simple
+\[
+\sigma(P^{(a,b]})=\sigma(N^{(a,b]}),
+\qquad
+|P^{(a,b]}|=|N^{(a,b]}|.
+\]
+On note cette relation
+\[
+N^{(a,b]}\leftrightarrow P^{(a,b]}.
+\]
+
+Si le switch net est transporté, le lemme \(U0_{\rm simple}\) donne une sortie classée, une relation plus simple, ou un renvoi à \(C0\) avec descente. Si un switch réel réussit, il remplace le corridor par une transition horizontale certifiée, ce qui diminue la longueur du corridor ou son aire déficitaire.
+
+Si le switch net n'est pas transporté, on choisit un sous-support minimal non transportable. L'échec de transport est porté par une monodromie de germe ou par une enveloppe non atomique. Dans le premier cas, on applique \(H0\text{-B}^{+}\). Dans le second, on applique \(C0\). Dans tous les cas, on obtient une sortie classée ou une descente de potentiel.
+
+Cela contredit la terminalité du corridor primitif minimal.
+\end{proof}
+
+\subsection{Le lemme \texorpdfstring{\(H\)}{H}-cycle}
+
+\begin{lemma}[\texorpdfstring{\(H\)}{H}-cycle]
+\label{lem:H-cycle-full}
+Sous les lemmes
+\[
+R,\qquad C0,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},
+\]
+aucune orbite horizontale pure terminale à bloc fixe n'existe.
+\end{lemma}
+
+\begin{proof}
+Soit
+\[
+\mathbf\Gamma_0\to\mathbf\Gamma_1\to\cdots\to\mathbf\Gamma_t=\mathbf\Gamma_0
+\]
+une orbite horizontale pure à bloc fixe. Si elle est triviale, il n'y a rien à prouver. Supposons-la non triviale.
+
+Comme
+\[
+\mathbf\Gamma_t=\mathbf\Gamma_0,
+\]
+toute arête supprimée au cours de l'orbite est restaurée plus tard. Ainsi il existe une trace d'arête
+\[
+e=(u,v)\in E_i^-,
+\qquad
+ e\in E_j^+,
+\qquad
+ i<j.
+\]
+On en choisit une minimale.
+
+Par le lemme \(R\), cette trace est soit séparable, soit non séparable. Si elle est séparable, alors \(R\) fournit une suite de comparaison dans laquelle \(e\) reste présente entre \(i\) et \(j\). Après éventuelle normalisation relative, on obtient soit une sortie locale, soit
+\[
+t'<t
+\]
+ou
+\[
+\chi'_{\rm cyc}<\chi_{\rm cyc}.
+\]
+Si elle n'est pas séparable, \(R\) donne une sortie locale classée, ou renvoie à
+\[
+H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0
+\]
+avec descente du potentiel approprié. Dans tous les cas, l'orbite n'est pas terminale.
+\end{proof}
+
+
+\section{Réassemblage global conditionnel}
+\label{sec:reassemblage-global}
+
+Dans cette section, nous réassemblons les briques locales établies dans les sections précédentes :
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0.
+\]
+Le but est de montrer que, sous ces quatre briques et leurs descentes de potentiel, aucun contre-exemple minimal de somme nulle ne peut exister.
+
+\subsection{Réduction au cas somme nulle}
+
+\begin{lemma}[réduction au cas somme nulle]
+\label{lem:reduction-somme nulle-final}
+Supposons que tout ensemble
+\[
+Z\subseteq\mathbb F_p^\ast
+\]
+tel que
+\[
+\sigma(Z)=0
+\]
+admette un cycle simple. Alors tout ensemble
+\[
+A\subseteq \mathbb F_p^\ast
+\]
+admet un ordre valide.
+\end{lemma}
+
+\begin{proof}
+Posons
+\[
+T=\sigma(A).
+\]
+Si \(T=0\), l'hypothèse fournit un cycle simple sur \(A\). En coupant ce cycle en un point quelconque, on obtient un ordre linéaire dont les sommes partielles sont deux à deux distinctes. Le dernier sommet linéaire est \(0\), c'est-à-dire le sommet initial du cycle, et n'apparaît pas parmi les autres sommets partiels du cycle simple.
+
+Supposons maintenant \(T\neq0\).
+
+\smallskip
+\noindent\emph{Premier cas : \(T\in A\).}
+Posons
+\[
+B=A\setminus\{T\}.
+\]
+Alors \(\sigma(B)=0\). Par hypothèse, \(B\) possède un cycle simple. Soit \(V\) l'ensemble de ses sommets cycliques. Pour une rotation du cycle à partir d'un sommet \(v\in V\), les sommets du chemin linéaire obtenu sont de la forme \(V-v\).
+
+Il existe une rotation telle que \(T\notin V-v\). Sinon, pour tout \(v\in V\), on aurait \(v+T\in V\). Ainsi \(V+T\subseteq V\), donc par finitude \(V+T=V\). Comme \(T\neq0\), la translation \(x\mapsto x+T\) engendre tout le groupe additif \(\mathbb F_p\). Donc \(V=\mathbb F_p\), contradiction avec \(|V|=|B|<p\).
+
+On choisit donc une rotation évitant \(T\), puis on ajoute \(T\) à la fin de l'ordre obtenu sur \(B\). L'ordre obtenu sur \(A\) est valide.
+
+\smallskip
+\noindent\emph{Second cas : \(T\notin A\).}
+Il existe \(x\in A\) tel que
+\[
+x-T\notin A\setminus\{x\}.
+\]
+Sinon \(A-T\subseteq A\), donc \(A-T=A\), et \(A\) serait invariant par une translation non triviale, ce qui forcerait \(A=\mathbb F_p\), contradiction avec \(A\subseteq\mathbb F_p^\ast\).
+
+Choisissons donc un tel \(x\), posons \(y=x-T\), et définissons
+\[
+A'=(A\setminus\{x\})\cup\{y\}.
+\]
+Alors \(A'\subseteq\mathbb F_p^\ast\) et \(\sigma(A')=0\). Par hypothèse, \(A'\) possède un cycle simple. On le coupe de sorte que \(y\) soit le dernier label :
+\[
+(b_1,\dots,b_{|A|-1},y).
+\]
+Les sommets du chemin avant \(y\) sont deux à deux distincts et leur dernier sommet vaut \(-y=T-x\). L'ordre
+\[
+(x,b_1,\dots,b_{|A|-1})
+\]
+a des sommes partielles obtenues en ajoutant \(x\) aux sommets précédents, donc elles sont deux à deux distinctes.
+\end{proof}
+
+\subsection{Théorème conditionnel}
+
+\begin{theorem}[réassemblage conditionnel]
+\label{thm:reassemblage-conditionnel}
+Supposons démontrés les lemmes locaux
+\[
+R,\qquad H0\text{-B}^{+},\qquad U0_{\rm simple},\qquad C0,
+\]
+avec les sorties classées et les descentes de potentiel indiquées dans les sections précédentes. Alors, pour tout nombre premier \(p\), tout ensemble
+\[
+A\subseteq \mathbb F_p^\ast
+\]
+admet un ordre dont les sommes partielles sont deux à deux distinctes.
+\end{theorem}
+
+\begin{proof}
+Par le lemme~\ref{lem:reduction-somme nulle-final}, il suffit de traiter les ensembles de somme nulle. Supposons, par contradiction, qu'il existe un contre-exemple somme nulle minimal
+\[
+Z\subseteq\mathbb F_p^\ast,
+\qquad
+\sigma(Z)=0,
+\]
+qui n'admet aucun cycle simple.
+
+Par minimalité, tout sous-ensemble somme nulle propre de \(Z\) admet un cycle simple. Si \(Z\) ne contenait aucun sous-ensemble somme nulle propre non vide, tout ordre cyclique de \(Z\) serait simple : une collision de sommets partiels produirait un bloc non vide propre de somme nulle.
+
+On choisit donc un sous-ensemble
+\[
+C\subsetneq Z,
+\qquad
+\sigma(C)=0,
+\qquad
+|C|\le \frac{|Z|}{2},
+\]
+de cardinal maximal. Posons
+\[
+m=|C|,
+\qquad
+D=Z\setminus C,
+\qquad
+|D|=m+\omega.
+\]
+Alors \(\sigma(D)=0\). Par minimalité de \(Z\), les ensembles \(C\) et \(D\) possèdent chacun un cycle simple.
+
+\subsection*{Double-coupure et classification}
+On coupe le cycle de \(C\) au label \(c\in C\), et le cycle de \(D\) au label \(d\in D\). On obtient
+\[
+P_C=x_1\cdots x_a,
+\qquad a=m-1,
+\]
+\[
+P_D=y_1\cdots y_b,
+\qquad b=|D|-1=m+\omega-1.
+\]
+Le mot de double-coupure est
+\[
+W=x_1\cdots x_a\,y_1\cdots y_b\,c\,d.
+\]
+Si ce mot est simple, on obtient un cycle simple de \(Z\), contradiction. Dans le contre-exemple minimal, aucune double-coupure entre les cycles choisis de \(C\) et \(D\) ne peut donc produire un cycle simple de \(Z\).
+
+Les sommets partiels sont
+\[
+S_u=A_u\quad(0\le u\le a),
+\qquad
+S_{a+v}=-c+B_v\quad(0\le v\le b),
+\]
+\[
+S_{a+b+1}=-d,
+\qquad
+S_{a+b+2}=0.
+\]
+Un retour prématuré vérifie \(S_r=S_s\) avec \(0\le r<s<a+b+2\). Les retours internes à \(P_C\) ou \(P_D\) sont impossibles par simplicité des cycles coupés. Il reste trois types ; si un intervalle d'indices est vide, le type correspondant n'apparaît pas.
+
+\paragraph{Type I : \(C\to D\).}
+On a \(r=u\), \(s=a+v\), avec \(0\le u\le a-1\), \(1\le v\le b\). L'égalité donne
+\[
+A_u+c=B_v.
+\]
+Avec \(\delta=v-(u+1)\), le bloc parcouru a taille \(m+\delta\). Donc \(\delta<0\) donne un déficitaire ; \(\delta=0\) un switch horizontal ; \(0<\delta<\omega\) un central impossible ; \(\delta=\omega\) un switch par complément ; \(\delta>\omega\) un complément déficitaire. Si \(\omega=0\), les deux cas horizontaux coïncident.
+
+\paragraph{Type II : \(C\to c\).}
+On a \(r=u\), \(s=a+b+1\), avec \(1\le u\le a-1\). L'égalité donne
+\[
+A_u+d=0.
+\]
+Le bloc \(\{x_1,\dots,x_u,d\}\) est de somme nulle et de taille \(u+1\le m-1\). Le Type II est toujours déficitaire.
+
+\paragraph{Type III : \(D\to c\).}
+On a \(r=a+v\), \(s=a+b+1\), avec \(1\le v\le b-1\). L'égalité donne
+\[
+c=B_v+d.
+\]
+Le bloc parcouru a taille \(m+\omega-v\). Si \(0<v<\omega\), on obtient un central impossible ; si \(v=\omega\), un switch horizontal ; si \(v>\omega\), un déficitaire.
+
+Ainsi, tout premier retour prématuré produit un central, un horizontal/switch, ou un déficitaire. Les centraux contredisent la maximalité de \(C\). Il reste à éliminer les horizontaux et les déficitaires.
+
+\subsection*{Graphe d'états}
+On construit un graphe fini d'états
+\[
+\mathfrak y=(Y,\widetilde{\mathbf\Gamma},\mathbf\Gamma),
+\]
+où \(Y\subsetneq Z\), \(\sigma(Y)=0\), \(|Y|\le m\), \(\widetilde{\mathbf\Gamma}\) est la paire naturelle issue de la transition précédente, et \(\mathbf\Gamma\) est la paire normalisée relativement à \(\widetilde{\mathbf\Gamma}\). La normalisation minimise successivement
+\[
+\mathcal S,
+\qquad
+ g,
+\qquad
+ d_{\rm cert},
+\qquad
+ \iota.
+\]
+
+Les arêtes du graphe sont produites par les premiers retours de double-coupures. Si un premier retour produit un bloc \(B\), on pose
+\[
+Y'=
+\begin{cases}
+B,& |B|\le |Z|/2,\\
+Z\setminus B,& |B|>|Z|/2.
+\end{cases}
+\]
+Le graphe est fini. Si une obstruction horizontale ou déficitaire était terminale, elle donnerait une composante fortement connexe terminale.
+
+\subsection*{Absence de composante terminale}
+Les excursions déficitaires strictes et les horizontaux à blocs variables tombent par le lemme \(H\)-simple-P. Les orbites horizontales pures à bloc fixe tombent par le lemme \(H\)-cycle.
+
+Donc aucune composante terminale du graphe d'états n'existe.
+
+\subsection*{Conclusion}
+Si toutes les double-coupures entre \(C\) et \(D\) échouaient, l'itération des transitions issues des premiers retours atteindrait, par finitude du graphe d'états, une composante fortement connexe terminale. Mais aucune composante terminale n'existe.
+
+Donc au moins une double-coupure réussit. On obtient ainsi un cycle simple de \(Z\), contradiction avec le choix du contre-exemple minimal.
+
+Ainsi tout ensemble de somme nulle \(Z\subseteq\mathbb F_p^\ast\) admet un cycle simple. Par le lemme~\ref{lem:reduction-somme nulle-final}, tout ensemble \(A\subseteq\mathbb F_p^\ast\) admet un ordre dont les sommes partielles sont deux à deux distinctes.
+\end{proof}
+
+\appendix
+\section{Appendice de certification et guide de relecture}
+\label{sec:appendice-certification}
+
+Cet appendice rassemble les contrôles nécessaires pour transformer le manuscrit conditionnel en preuve complètement certifiée. Il ne remplace pas les démonstrations locales : il fixe la liste des points où une relecture hostile doit identifier soit une sortie classée, soit une coordonnée de potentiel strictement diminuée.
+
+\subsection{Vérifications prioritaires}
+
+Les points suivants sont prioritaires.
+\begin{enumerate}[label=(\roman*)]
+    \item Vérifier la réduction au cas somme nulle.
+    \item Vérifier que le choix du bloc maximal \(C\) autorise bien les exclusions centrales.
+    \item Vérifier la classification des premiers retours en cas central, horizontal et déficitaire.
+    \item Vérifier que chaque premier retour produit un bloc somme nulle canonique
+    \[
+    B_0=(q_{s+1},\dots,q_t),
+    \]
+    puis un bloc équilibré
+    \[
+    Y_0=
+    \begin{cases}
+    B_0,& |B_0|\le |Z|/2,\\
+    Z\setminus B_0,& |B_0|>|Z|/2.
+    \end{cases}
+    \]
+    \item Dans \(C0.2\), vérifier la table de décroissance de \(\kappa_{\rm cr}\).
+    \item Dans \(C0.3\), vérifier la définition canonique de \(\iota\) et le traitement du cas neutre parfait.
+    \item Dans \(R\), vérifier que S1\(^{\flat}\)--S4 suffisent à produire une suite de comparaison fermée.
+    \item Dans \(H0\text{-B}^{+}\), vérifier les deux relations de frontière :
+    \[
+    \sigma(rA)=\sigma(r'B),
+    \qquad
+    \sigma(A\ell)=\sigma(B\ell').
+    \]
+    \item Dans \(U0_{\rm simple}\), vérifier que toute compensation multiple sort bien vers \(C0\) sans boucle.
+    \item Dans le registre d'audit, annoter chaque renvoi par la coordonnée de potentiel effectivement diminuée ; si aucune coordonnée n'est visible, le cas doit être reclassé comme neutralité détectable ou redondance.
+    \item Dans \(C0.3\), vérifier que le cas \(\Xi^+(\mathcal K'')=\Xi^+(\mathcal K)\) implique bien l'égalité des classes visibles et non seulement l'égalité numérique des invariants.
+\end{enumerate}
+
+\subsection{Cas limites}
+
+Vérifier explicitement :
+\[
+m=1,
+\qquad
+\omega=0,
+\qquad
+|C|=|D|,
+\qquad
+p\text{ petit}.
+\]
+Si un intervalle d'indices est vide, le type correspondant de la classification n'apparaît pas.
+
+\subsection{Registre des renvois locaux}
+
+Pour chaque appel local, ajouter une ligne de certification de la forme
+\[
+\text{source}\quad\to\quad\text{cible}\quad\to\quad\text{coordonnée diminuée / sortie classée}.
+\]
+Les appels à \(C0\) doivent être refusés tant que la coordonnée de \(\Xi\) diminuée n'est pas explicitement nommée. Les neutralités doivent être classées en : arêtes, germes, multicellulaire, frontières/blocs, neutralité parfaite ou redondance. Dans le cas de la neutralité parfaite, vérifier explicitement l'égalité des classes visibles complètes au sens de la section~\ref{sec:configurations-normalisation}.
+
+\subsection{Normalisation visible et neutralités}
+
+Pour le langage de normalisation, vérifier les points suivants.
+\begin{enumerate}[label=(\roman*)]
+    \item Pour chaque prédicat de \(\mathfrak P_{\rm loc}\), identifier explicitement la ligne de \(\operatorname{Vis}\) qui le détermine.
+    \item Pour chaque usage du quotient rédactionnel, vérifier qu'aucun label, germe, support, écart ou frontière n'est modifié.
+    \item Pour chaque neutralité parfaite, écrire la contraction de trajectoire correspondante et vérifier que les pas voisins restent admissibles.
+    \item Pour chaque retour \(C0\to U0_{\rm simple}\), indiquer quelle conclusion du lemme~\ref{lem:rho-coordonnee} s'applique : descente de \(\Xi\), décharge de \(\rho\), ou neutralité détectable.
+    \item Dans \(C0.3\), remplacer toute mention de redondance par le corollaire~\ref{cor:neutralite-parfaite-redondance} ou par une descente explicite.
+\end{enumerate}
+
+\subsection{Bloc \texorpdfstring{\(R\)}{R} : shortcut, support porteur et certificat fini}
+
+Pour le bloc \(R\), la relecture doit valider le protocole combinatoire suivant.
+\begin{enumerate}[label=(\roman*)]
+    \item Vérifier que l'ombre \(\operatorname{Sh}(e)\) contient toutes les frontières, tous les contenus cellulaires et tous les germes susceptibles d'être modifiés par les deux cellules extrêmes.
+    \item Pour chaque transition \(\mathfrak T\), écrire explicitement le tuple
+    \[
+    (E^-,E^+,\mathfrak C,\mathfrak F,\mathfrak P,\mathfrak I,\mathfrak Q,\mathfrak S,\mathfrak D).
+    \]
+    \item Calculer \(\operatorname{Car}(\mathfrak T)\) uniquement par la formule de la définition~\ref{def:R-support-porteur}, sans ajouter de donnée implicite.
+    \item Vérifier l'inclusion \(\operatorname{supp}_{\rm aff}(\mathfrak T)\subseteq\operatorname{Car}(\mathfrak T)\).
+    \item Vérifier que S1\(^{\flat}\) exclut toute transition intermédiaire qui modifie ou lit l'ombre \(\operatorname{Sh}(e)\).
+    \item Vérifier que chaque transition réduite \(\mathfrak T_k\setminus\mathcal B\) conserve exactement un prédécesseur et un successeur pour chaque label.
+    \item Vérifier que la simplicité des états du shortcut est contrôlée par S3 ou, en cas d'échec, produit un premier retour classé.
+    \item Vérifier que les cellules spectatrices aux temps extrêmes ne dépendent d'aucune arête supprimée avec \(\mathcal C_i(e)\) ou \(\mathcal C_j(e)\).
+    \item Vérifier que le registre d'événements du shortcut est un sous-registre du registre initial : aucune nouvelle arête supprimée ou ajoutée ne doit apparaître.
+    \item Vérifier que le certificat de simplicité \(\mathfrak S\) ne lit pas tout le cycle par défaut : si un test global est nécessaire, les arcs réellement inspectés doivent être listés, ou le premier retour minimal doit être enregistré.
+    \item Pour chaque intersection \(\operatorname{Sh}(e)\cap\operatorname{Car}(\mathfrak T_h)\), identifier la ligne exacte de la table du lemme~\ref{lem:R-intersection-ombre}.
+    \item Dans le cas récursif, indiquer la coordonnée de \(\Xi\) qui diminue : \(|A|\), \(|\operatorname{supp}_{\rm act}|\), \(c\), \(\kappa_{\rm cr}\), \(h\), ou \(\kappa_{\rm rest}\).
+\end{enumerate}
+
+\subsection{Priorité de relecture}
+
+L'ordre recommandé est :
+\[
+C0.3
+\longrightarrow
+C0.2
+\longrightarrow
+R
+\longrightarrow
+H0\text{-B}^{+}
+\longrightarrow
+U0_{\rm simple}
+\longrightarrow
+\text{réassemblage global}.
+\]
+
+
+\end{document}

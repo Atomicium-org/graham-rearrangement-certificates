@@ -1,0 +1,116 @@
+{
+  "exhaustive_small_potentials": {
+    "checked": 192,
+    "failed": 0,
+    "failures": [],
+    "max_coord": 1
+  },
+  "overall_pass": true,
+  "random_trials": {
+    "branch_counts": {
+      "detectable_neutrality": 18,
+      "direct_descent": 17,
+      "perfect_neutrality": 21,
+      "refined_descent": 20,
+      "visible_trigger": 24
+    },
+    "failed": 0,
+    "failures": [],
+    "passed": 100,
+    "seed": 20260503,
+    "trials": 100
+  },
+  "scope_warning": "This checks the finite branch discipline of C0.3; it is not a full formal proof of Erdos #475.",
+  "unit_tests": {
+    "negative_controls": 2,
+    "negative_samples": [
+      {
+        "conclusions": [],
+        "errors": [
+          "perfect neutrality branch lacks a contraction certificate"
+        ],
+        "name": "bad_perfect_no_contraction",
+        "pass": false,
+        "visible_diff": []
+      },
+      {
+        "conclusions": [],
+        "errors": [
+          "proper_nonatomic_envelope does not certify Xi'<Xi",
+          "perfect neutrality branch lacks a contraction certificate"
+        ],
+        "name": "bad_nonatomic_no_drop",
+        "pass": false,
+        "visible_diff": []
+      }
+    ],
+    "positive_cases": 17,
+    "sample_results": [
+      {
+        "conclusions": [
+          {
+            "branch": "direct_descent",
+            "detail": "Xi drops at active_support",
+            "target": "Xi"
+          }
+        ],
+        "errors": [],
+        "name": "direct_support_descent",
+        "pass": true,
+        "visible_diff": []
+      },
+      {
+        "conclusions": [
+          {
+            "branch": "refined_descent",
+            "detail": "Xi+ drops at spectrum",
+            "target": "Xi+"
+          }
+        ],
+        "errors": [],
+        "name": "spectrum_descent",
+        "pass": true,
+        "visible_diff": []
+      },
+      {
+        "conclusions": [
+          {
+            "branch": "visible_trigger",
+            "detail": "edge removed/restored or neutral edge trace detected",
+            "target": "R"
+          }
+        ],
+        "errors": [],
+        "name": "trigger_edge_trace",
+        "pass": true,
+        "visible_diff": []
+      },
+      {
+        "conclusions": [
+          {
+            "branch": "visible_trigger",
+            "detail": "active germ destroyed",
+            "target": "H0-B+"
+          }
+        ],
+        "errors": [],
+        "name": "trigger_germ_destroyed",
+        "pass": true,
+        "visible_diff": []
+      },
+      {
+        "conclusions": [
+          {
+            "branch": "visible_trigger",
+            "detail": "proper non-atomic envelope; Xi drops at cells",
+            "target": "C0"
+          }
+        ],
+        "errors": [],
+        "name": "trigger_proper_nonatomic_envelope",
+        "pass": true,
+        "visible_diff": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "C03": {
+      "output": "C0.3 finite branch checker\n==========================\nUnit tests: PASS (17 positive cases, 2 negative controls)\nRandom certificates: 100/100 passed\nExhaustive Xi descents: 192 checked, 0 failed\nOverall: PASS\n\nScope: This checks the finite branch discipline of C0.3; it is not a full formal proof of Erdos #475.\n"
+    },
+    "R": {
+      "output": "R-certificate finite checker\n============================\nUnit tests: PASS (4 groups)\nRandom trials: 200/200 passed\nExhaustive disjoint triples: 36 checked, 0 failed\nOverall: PASS\n\nScope: This checks the finite-certificate R-block on concrete synthetic instances; it is not a full formal proof of Erdos #475.\n"
+    },
+    "full_run": {
+      "output": "R-certificate finite checker\n============================\nUnit tests: PASS (4 groups)\nRandom trials: 200/200 passed\nExhaustive disjoint triples: 36 checked, 0 failed\nOverall: PASS\n\nScope: This checks the finite-certificate R-block on concrete synthetic instances; it is not a full formal proof of Erdos #475.\n\nC0.3 finite branch checker\n==========================\nUnit tests: PASS (17 positive cases, 2 negative controls)\nRandom certificates: 100/100 passed\nExhaustive Xi descents: 192 checked, 0 failed\nOverall: PASS\n\nScope: This checks the finite branch discipline of C0.3; it is not a full formal proof of Erdos #475.\n\nRemaining local bricks finite checker\n======================================\nUnit tests: PASS\nRandom certificates: 4000/4000 accepted across four bricks\nC0.2 exhaustive: same-sign=15012, opposite=502, failures=0\nOverall: PASS\n\nSmall-prime Graham backtest\n===========================\np= 2: checked=2     status=PASS failures=0\np= 3: checked=4     status=PASS failures=0\np= 5: checked=16    status=PASS failures=0\np= 7: checked=64    status=PASS failures=0\np=11: checked=1024  status=PASS failures=0\np=13: checked=4096  status=PASS failures=0\nOverall: PASS\n\nScope: exhaustive for listed small primes only; not a proof.\n\nAll default executable certification checks passed.\n"
+    },
+    "local_bricks": {
+      "output": "Remaining local bricks finite checker\n======================================\nUnit tests: PASS\nRandom certificates: 4000/4000 accepted across four bricks\nC0.2 exhaustive: same-sign=15012, opposite=502, failures=0\nOverall: PASS\n"
+    },
+    "small_prime": {
+      "output": "Small-prime Graham backtest\n===========================\np= 2: checked=2     status=PASS failures=0\np= 3: checked=4     status=PASS failures=0\np= 5: checked=16    status=PASS failures=0\np= 7: checked=64    status=PASS failures=0\np=11: checked=1024  status=PASS failures=0\np=13: checked=4096  status=PASS failures=0\nOverall: PASS\n\nScope: exhaustive for listed small primes only; not a proof.\n"
+    }
+  },
+  "commands": {
+    "default": "bash scripts/run_all.sh",
+    "stress": "bash scripts/run_stress.sh"
+  },
+  "scope": "executable finite-certificate certification of local proof-branch discipline; not a Lean/Coq proof of the full theorem",
+  "scope_warning": "The package checks finite certificate contracts. External review must audit that every mathematical branch of the manuscript yields an accepted finite certificate.",
+  "status": "PASS"
+}

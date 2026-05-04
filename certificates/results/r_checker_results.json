@@ -1,0 +1,249 @@
+{
+  "exhaustive_disjoint_triples": {
+    "checked": 36,
+    "failed": 0,
+    "failures": [],
+    "n": 12
+  },
+  "overall_pass": true,
+  "random_trials": {
+    "failed": 0,
+    "failures": [],
+    "n": 18,
+    "passed": 200,
+    "seed_start": 20260503,
+    "trials": 200
+  },
+  "scope_warning": "This checks the finite-certificate R-block on concrete synthetic instances; it is not a full formal proof of Erdos #475.",
+  "unit_tests": {
+    "car_sanity": {
+      "affected_subset_car": true,
+      "read_only_label_in_car": true,
+      "read_only_label_not_affected": true
+    },
+    "intersection_table_coverage": {
+      "boundary_F": {
+        "hits": [
+          [
+            1,
+            [
+              4
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "boundary relation, hence classified exit",
+            "label": 4,
+            "mechanism": "competing boundary/re-gluing data",
+            "origins_in_Car": [
+              "F"
+            ],
+            "position_in_shadow": "boundary",
+            "time": 1
+          }
+        ]
+      },
+      "dependency_D": {
+        "hits": [
+          [
+            1,
+            [
+              2
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "proper composite or boundary relation",
+            "label": 2,
+            "mechanism": "re-gluing/dependency is not independent of extreme cells",
+            "origins_in_Car": [
+              "D"
+            ],
+            "position_in_shadow": "endpoint",
+            "time": 1
+          }
+        ]
+      },
+      "endpoint_edge": {
+        "hits": [
+          [
+            1,
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "H0-B+ or shorter trace",
+            "label": 1,
+            "mechanism": "incident germ modified or read by different local neighbour",
+            "origins_in_Car": [
+              "E-"
+            ],
+            "position_in_shadow": "endpoint",
+            "time": 1
+          },
+          {
+            "declared_conclusion": "boundary relation, hence classified exit",
+            "label": 4,
+            "mechanism": "competing boundary/re-gluing data",
+            "origins_in_Car": [
+              "E-"
+            ],
+            "position_in_shadow": "boundary",
+            "time": 1
+          }
+        ]
+      },
+      "internal_P": {
+        "hits": [
+          [
+            1,
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "S4 failure or C0 with fewer active cells",
+            "label": 2,
+            "mechanism": "cellular/spectator dependence touching shadow",
+            "origins_in_Car": [
+              "P"
+            ],
+            "position_in_shadow": "endpoint",
+            "time": 1
+          },
+          {
+            "declared_conclusion": "S4 failure or C0 with fewer active cells",
+            "label": 3,
+            "mechanism": "cellular/spectator dependence touching shadow",
+            "origins_in_Car": [
+              "P"
+            ],
+            "position_in_shadow": "boundary",
+            "time": 1
+          }
+        ]
+      },
+      "query_Q": {
+        "hits": [
+          [
+            1,
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "classified block or C0 with Xi'<Xi",
+            "label": 2,
+            "mechanism": "arithmetic query reads a non-empty subobject in the shadow",
+            "origins_in_Car": [
+              "Q"
+            ],
+            "position_in_shadow": "endpoint",
+            "time": 1
+          },
+          {
+            "declared_conclusion": "classified block or C0 with Xi'<Xi",
+            "label": 4,
+            "mechanism": "arithmetic query reads a non-empty subobject in the shadow",
+            "origins_in_Car": [
+              "Q"
+            ],
+            "position_in_shadow": "boundary",
+            "time": 1
+          }
+        ]
+      },
+      "simplicity_S": {
+        "hits": [
+          [
+            1,
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "rows": [
+          {
+            "declared_conclusion": "H0-B+ or shorter trace",
+            "label": 2,
+            "mechanism": "incident germ modified or read by different local neighbour",
+            "origins_in_Car": [
+              "S"
+            ],
+            "position_in_shadow": "endpoint",
+            "time": 1
+          },
+          {
+            "declared_conclusion": "classified first return or simpler relation",
+            "label": 4,
+            "mechanism": "simplicity certificate reads a segment in the shadow",
+            "origins_in_Car": [
+              "S"
+            ],
+            "position_in_shadow": "boundary",
+            "time": 1
+          }
+        ]
+      }
+    },
+    "read_conflict_demo": {
+      "classification": [
+        {
+          "declared_conclusion": "classified block or C0 with Xi'<Xi",
+          "label": 2,
+          "mechanism": "arithmetic query reads a non-empty subobject in the shadow",
+          "origins_in_Car": [
+            "Q"
+          ],
+          "position_in_shadow": "endpoint",
+          "time": 1
+        },
+        {
+          "declared_conclusion": "classified block or C0 with Xi'<Xi",
+          "label": 4,
+          "mechanism": "arithmetic query reads a non-empty subobject in the shadow",
+          "origins_in_Car": [
+            "Q"
+          ],
+          "position_in_shadow": "boundary",
+          "time": 1
+        }
+      ],
+      "hits": [
+        [
+          1,
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "s1_flat": false
+    },
+    "separable_demo": {
+      "churn_decreased": true,
+      "original_churn": 12,
+      "original_closed": true,
+      "original_length": 4,
+      "removed_nonempty": true,
+      "s1_flat": true,
+      "s1_hits": [],
+      "shortcut_churn": 6,
+      "shortcut_closed": true,
+      "shortcut_length": 2
+    }
+  }
+}

@@ -1,0 +1,8 @@
+C0.3 finite branch checker
+==========================
+Unit tests: PASS (17 positive cases, 2 negative controls)
+Random certificates: 100/100 passed
+Exhaustive Xi descents: 192 checked, 0 failed
+Overall: PASS
+
+Scope: This checks the finite branch discipline of C0.3; it is not a full formal proof of Erdos #475.

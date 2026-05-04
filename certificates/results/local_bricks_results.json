@@ -1,0 +1,62 @@
+{
+  "checker": "remaining-local-bricks",
+  "exhaustive_c02": {
+    "checked_opposite": 502,
+    "checked_same": 15012,
+    "failures": [],
+    "max_n": 8
+  },
+  "overall": "PASS",
+  "random": {
+    "counts": {
+      "C01": 1000,
+      "C02": 1000,
+      "H0B": 1000,
+      "U0": 1000
+    },
+    "failures": [],
+    "seed": 475,
+    "trials": 1000
+  },
+  "scope": [
+    "H0-B+",
+    "U0simple",
+    "C0.1",
+    "C0.2"
+  ],
+  "unit_pass": true,
+  "unit_tests": {
+    "C01_negative": [
+      true,
+      true
+    ],
+    "C01_positive": [
+      true,
+      true
+    ],
+    "C02_positive": [
+      true,
+      true
+    ],
+    "H0B_negative": [
+      true,
+      true
+    ],
+    "H0B_positive": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "U0_negative": [
+      true,
+      true
+    ],
+    "U0_positive": [
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

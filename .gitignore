@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+.DS_Store
+certificates/generated/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
